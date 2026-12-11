@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le mot qui se devine — l'arbre de préfixes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le mot qui se devine</h1>
+  <p class="sous-titre">8 h : tu écris un message. À peine 3 lettres tapées, ton téléphone te propose déjà la fin du mot. Comment fait-il, sans fouiller tout le dictionnaire ? Avec un arbre de lettres.</p>
+
+  <nav class="modes">
+    <button id="btn-libre" class="mode actif">Écris librement</button>
+    <button id="btn-defi" class="mode">Le défi</button>
+  </nav>
+
+  <section id="defi" class="defi" hidden>
+    <p class="consigne">Défi : écris <strong class="msg">BONSOIR À DEMAIN</strong> en touchant <strong>le moins de touches possible</strong>.</p>
+    <p class="compteurs">Touches : <strong id="d-touches">0</strong> · Sans les propositions il en faudrait <strong id="d-base">16</strong></p>
+    <p id="d-info" class="message" aria-live="polite"></p>
+  </section>
+
+  <div class="scene">
+    <div class="tel" aria-label="Faux téléphone">
+      <div class="tel-haut"><span class="encoche"></span></div>
+      <div class="ecran">
+        <div class="entete">Léa</div>
+        <div id="bulles" class="bulles"></div>
+        <div class="saisie"><span id="texte"></span><span class="curseur"></span><button id="envoyer" class="envoi" aria-label="Envoyer">↑</button></div>
+        <div id="sugg" class="sugg" aria-live="polite"></div>
+        <div id="clavier" class="clavier"></div>
+      </div>
+    </div>
+
+    <div class="cote">
+      <div class="entete-arbre">
+        <strong>L'arbre de préfixes</strong>
+        <button id="vue" class="petit-btn">Voir tout l'arbre</button>
+      </div>
+      <div id="arbre" class="arbre" aria-label="Arbre de préfixes"></div>
+      <p class="legende"><span class="pt chemin"></span>lettres tapées <span class="pt sous"></span>mots possibles <span class="pt sugg"></span>proposés <span class="pt mot"></span>fin de mot (le nombre = combien de fois utilisé)</p>
+      <p id="regard" class="regard" aria-live="polite"></p>
+      <p id="info" class="message" aria-live="polite"></p>
+      <button id="oublie" class="petit-btn">Remettre le dictionnaire de départ</button>
+    </div>
+  </div>
+
+  <aside class="encart">
+    <h2>Les chiffres</h2>
+    <p>Un dictionnaire complet a environ 300 000 mots. Les chercher un par un pour chaque lettre tapée serait bien trop lent.</p>
+    <p>Avec l'arbre, pour « bonj » : 4 pas le long de la branche, puis on ne regarde que les quelques mots qui restent (« bonjour », « bonjours »…). On ignore tout le reste d'un coup.</p>
+  </aside>
+  <aside id="fin" class="encart">
+    <h2>Dans la vraie vie</h2>
+    <p>Le clavier de ton téléphone, la barre de recherche qui complète ta phrase, le carnet de contacts qui trouve « Maman » dès « Ma » : tous utilisent cette idée. Ils apprennent aussi : plus tu utilises un mot, plus il monte dans les propositions.</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

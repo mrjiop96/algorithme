@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tournée du livreur — le voyageur de commerce</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚚</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La tournée du livreur</h1>
+  <p class="sous-titre">Pars du dépôt, passe par toutes les maisons et reviens : quel est le trajet le plus court ? C'est le problème du voyageur de commerce.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">À toi</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi</button>
+  </nav>
+
+  <label class="choix-niveau">Niveau
+    <select id="niveau">
+      <option value="facile">Facile (6 maisons)</option>
+      <option value="moyen" selected>Moyen (9 maisons)</option>
+      <option value="difficile">Difficile (14 maisons)</option>
+    </select>
+  </label>
+
+  <section id="panneau-toi">
+    <p class="consigne">Clique sur les maisons dans l'ordre, en partant du dépôt. Reclique la dernière maison pour l'annuler. Le retour au dépôt se fait tout seul.</p>
+    <p class="total">Ta tournée : <strong id="total">0,0 km</strong></p>
+  </section>
+
+  <section id="panneau-ordi" hidden>
+    <ol class="phases" id="phases">
+      <li data-p="1">1. Le plus proche voisin</li>
+      <li data-p="2">2. Démêler les croisements</li>
+      <li data-p="3">3. La meilleure tournée</li>
+    </ol>
+    <div class="commandes">
+      <button id="btn-pas">Pas suivant</button>
+      <button id="btn-auto">Lecture auto</button>
+      <label>Vitesse
+        <select id="vitesse">
+          <option value="2400">Lente</option>
+          <option value="1500" selected>Normale</option>
+          <option value="600">Rapide</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <svg id="carte" class="carte" viewBox="0 0 760 520" role="img" aria-label="Le quartier vu de dessus, avec le dépôt et les maisons"></svg>
+  <p class="echelle">Distances à vol d'oiseau. Échelle : <span class="barre"></span> 2 km</p>
+
+  <p id="message" class="message" aria-live="polite"></p>
+  <p id="longueur" class="bilan" aria-live="polite"></p>
+
+  <div id="tableau-zone" hidden>
+    <table class="tableau">
+      <thead><tr><th>Tournée</th><th>Longueur</th></tr></thead>
+      <tbody id="tableau"></tbody>
+    </table>
+    <p id="comparaison" class="bilan"></p>
+  </div>
+
+  <p id="difficile" class="pourquoi"></p>
+
+  <div class="actions">
+    <button id="btn-recommencer">Recommencer</button>
+    <button id="btn-nouveau">Nouveau quartier</button>
+  </div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

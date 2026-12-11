@@ -1,0 +1,63 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--encre);
+}
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px 0 20px; opacity: .75; }
+
+.modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+button {
+  font: inherit; cursor: pointer; border: 2px solid var(--encre);
+  background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px;
+}
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.mode.actif { background: var(--encre); color: #fff; }
+.consigne { margin: 8px 0; }
+.commandes { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.commandes select { font: inherit; padding: 6px; border: 2px solid var(--encre); border-radius: 10px; background: #fff; color: var(--encre); }
+
+/* La table : les cartes sont posées à des positions calculées (8 places) */
+.table { position: relative; width: 100%; aspect-ratio: 100 / 29; margin: 16px 0 8px; }
+.zone {
+  position: absolute; left: -1.2%; top: 24%; bottom: 0; width: 0;
+  background: rgba(47, 143, 91, .13); border: 2px solid rgba(47, 143, 91, .5);
+  border-radius: 12px; transition: width .3s;
+}
+.carte {
+  --gap: 1.5%;
+  position: absolute; top: 30%; height: 68%;
+  width: calc((100% - 7 * var(--gap)) / 8);
+  left: calc(var(--i) * (100% + var(--gap)) / 8);
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 2px solid var(--encre); border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(34, 48, 60, .22);
+  font-size: min(2.4rem, 7vw); font-weight: 700; padding: 0;
+  transition: left .28s ease, top .28s ease, background .2s, color .2s;
+  user-select: none;
+}
+.carte.cliquable:hover { background: #fff; color: var(--encre); outline: 3px solid var(--accent); }
+.carte.souleve { top: 2%; background: var(--accent); color: #fff; border-color: var(--accent); }
+.carte.fini { border-color: var(--vert); color: var(--vert); }
+
+.message { min-height: 3.2em; font-size: 1.15rem; font-weight: 600; margin: 12px 0 4px; }
+.message.gagne { color: var(--vert); }
+.compteur { margin: 0 0 12px; }
+.rejouer { margin-top: 8px; }
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  .carte { --gap: 1%; border-width: 1.5px; border-radius: 6px; }
+}

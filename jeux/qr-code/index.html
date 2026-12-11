@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le QR code abîmé — les codes correcteurs d'erreurs</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔳</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le QR code abîmé</h1>
+  <p class="sous-titre">14 h, au restaurant : le menu est un QR code, et il est taché de sauce. Ton téléphone le lit quand même ! Pour comprendre comment, on part d'une astuce toute simple.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-parite" class="mode actif">Le bit de parité</button>
+    <button id="btn-mode-hamming" class="mode">Le code de Hamming</button>
+    <button id="btn-mode-qr" class="mode">Le vrai QR code</button>
+  </nav>
+
+  <!-- ============ 1. PARITE ============ -->
+  <section id="panneau-parite">
+    <p class="consigne">Règle de la grille : chaque <strong>ligne</strong> et chaque <strong>colonne</strong> doit contenir un nombre <strong>pair</strong> de cases noires. Les cases bleutées (à droite et en bas) sont des <strong>cases de contrôle</strong> : elles sont là pour que la règle soit vraie.</p>
+    <div class="dessin"><svg id="p-svg" viewBox="0 0 400 350" role="img" aria-label="Grille de 5 par 5 cases"></svg></div>
+    <p id="p-info" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="p-un">L'ordi abîme 1 case</button>
+      <button id="p-deux">L'ordi abîme 2 cases</button>
+      <button id="p-remet">Remettre la grille juste</button>
+      <button id="p-nouvelle">Autre grille</button>
+    </div>
+    <p class="petit">Tu peux aussi cliquer toi-même sur une case pour la retourner (noire ↔ blanche).</p>
+    <aside id="p-fin" class="encart" hidden>
+      <h2>La limite de la parité</h2>
+      <p>Une seule erreur : on la trouve à coup sûr (le croisement de la ligne et de la colonne rouges). Deux erreurs : on voit qu'il y a un problème, mais on hésite entre plusieurs cases. Il faut un code plus malin.</p>
+    </aside>
+  </section>
+
+  <!-- ============ 2. HAMMING ============ -->
+  <section id="panneau-hamming" hidden>
+    <details class="recette" open>
+      <summary>L'histoire de Richard Hamming</summary>
+      <p>En 1950, Richard Hamming travaille sur un gros ordinateur. Le week-end, personne n'est là pour le surveiller : à la moindre erreur, la machine s'arrête et son calcul est perdu. Il en a assez. Il se dit : « Si elle sait qu'il y a une erreur, elle devrait pouvoir savoir <em>où</em> elle est, et la réparer toute seule. »</p>
+    </details>
+    <p class="consigne">Quatre bits de message (<strong>M1 à M4</strong>) sont placés dans trois cercles qui se chevauchent. Les trois bits de contrôle (en pointillés) sont choisis pour que <strong>chaque cercle contienne un nombre pair de 1</strong>.</p>
+    <div class="dessin"><svg id="h-svg" viewBox="0 0 400 370" role="img" aria-label="Trois cercles qui se chevauchent contenant sept bits"></svg></div>
+    <p id="h-info" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="h-ordi">L'ordi abîme un bit</button>
+      <button id="h-moi">J'abîme un bit moi-même</button>
+      <button id="h-repare">Répare pour moi</button>
+      <button id="h-remet">Remettre le message juste</button>
+    </div>
+    <p class="petit">Tant que tout est juste, clique sur un bit M1 à M4 pour changer le message.</p>
+    <aside id="h-fin" class="encart" hidden>
+      <h2>Pourquoi ça marche</h2>
+      <p>Chacun des 7 bits a une « adresse » unique : la liste des cercles où il se trouve. Quand une erreur arrive, les cercles fautifs donnent cette adresse. Le code de Hamming répare ainsi <strong>une</strong> erreur parmi 7 bits.</p>
+      <p>Avec deux erreurs, il se trompe de coupable. Pour un vrai QR code, il faut plus fort : les codes de Reed-Solomon.</p>
+    </aside>
+  </section>
+
+  <!-- ============ 3. QR ============ -->
+  <section id="panneau-qr" hidden>
+    <p class="consigne">Voici un vrai QR code (version 2, niveau de correction H). Il contient un texte. <strong>Fais des taches dessus</strong> (clique et glisse) : chaque case tachée est lue de travers. Le décodeur ci-dessous est un vrai décodeur de Reed-Solomon.</p>
+    <div class="ligne-texte">
+      <label for="q-texte">Texte du QR code (14 lettres au plus)</label>
+      <input id="q-texte" type="text" maxlength="14" value="MENU DU JOUR" autocomplete="off">
+      <button id="q-fabrique">Fabriquer</button>
+    </div>
+    <div class="commandes pinceaux">
+      <span>Pinceau :</span>
+      <button class="pinceau actif" data-r="0.7">Petit</button>
+      <button class="pinceau" data-r="1.6">Moyen</button>
+      <button class="pinceau" data-r="2.8">Gros</button>
+      <button id="q-gomme" aria-pressed="false">Gomme</button>
+    </div>
+    <div class="zone-qr">
+      <div class="qr-cadre"><svg id="q-svg" viewBox="0 0 29 29" role="img" aria-label="QR code"></svg></div>
+      <div class="tableau">
+        <p class="titre-bloc">Ce que voit le téléphone</p>
+        <p id="q-verdict" class="verdict" aria-live="polite"></p>
+        <p id="q-texte-lu" class="texte sortie"></p>
+        <p id="q-stats" class="stats"></p>
+        <div class="jauge" aria-hidden="true"><span id="q-jauge-plein"></span><i id="q-jauge-limite"></i></div>
+        <p id="q-jauge-txt" class="petit"></p>
+      </div>
+    </div>
+    <div class="commandes">
+      <button id="q-grosse">Une grosse tache au hasard</button>
+      <button id="q-poivre">Du « poivre » (12 petits points)</button>
+      <button id="q-nettoie">Nettoyer</button>
+      <button id="q-carres" aria-pressed="false">Montrer les 3 grands carrés</button>
+    </div>
+    <p class="champ">Les mots de code (chacun fait 8 cases)</p>
+    <div id="q-mots" class="mots" aria-label="Les 44 mots de code"></div>
+    <p class="petit"><span class="leg l-msg"></span>message &nbsp; <span class="leg l-ec"></span>correction &nbsp; <span class="leg l-ok"></span>intact &nbsp; <span class="leg l-touche"></span>touché</p>
+    <aside class="encart">
+      <h2>Les trois grands carrés</h2>
+      <p>Ce sont les repères : ils disent au téléphone « ici est un QR code, voici son haut et son sens de lecture ». Ils n'ont aucune protection : si l'un d'eux est trop abîmé, le téléphone ne trouve plus le code, même si le reste est intact. (Essaie : tache un coin !)</p>
+    </aside>
+    <aside class="encart">
+      <h2>Du poivre ou une grosse tache ?</h2>
+      <p>Le code se lit par <strong>mots de 8 cases</strong>. En version 2, niveau H, il y a 44 mots : 16 pour le message et 28 de correction. Le décodeur sait réparer jusqu'à <strong>14 mots</strong> abîmés (environ 30 %), peu importe combien de cases sont touchées dans chaque mot. Une grosse tache tombe sur des mots voisins et en abîme peu. Des petits points dispersés touchent chacun un mot différent : 15 points bien placés suffisent à tout perdre !</p>
+    </aside>
+  </section>
+
+  <aside id="fin" class="encart">
+    <h2>Dans la vraie vie</h2>
+    <p><strong>QR codes</strong> : le niveau de correction (L, M, Q ou H) se choisit selon l'usage. Les logos au milieu de certains QR codes, c'est justement de la place « abîmée » volontairement.</p>
+    <p><strong>CD et DVD</strong> : un disque rayé joue quand même, grâce au même genre de code (Reed-Solomon).</p>
+    <p><strong>Sondes spatiales</strong> : les photos envoyées depuis Mars arrivent avec des erreurs. Des codes correcteurs les réparent avant qu'on les regarde.</p>
+    <p><strong>Mémoire des ordinateurs</strong> : dans les serveurs, la mémoire « ECC » corrige seule une erreur par mot, comme le cercle de Hamming.</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

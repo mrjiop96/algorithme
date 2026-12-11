@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La boîte d'allumettes qui joue — apprendre par récompense</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="principal" class="large">
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La boîte d'allumettes qui joue</h1>
+  <p class="sous-titre">En 1961, Donald Michie a construit une « machine » qui apprend le morpion avec… des boîtes d'allumettes et des perles de couleur. Personne ne lui explique la bonne stratégie : on lui dit seulement, à la fin de chaque partie, si elle a gagné ou perdu.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-nim" class="mode actif">Le jeu des allumettes</button>
+    <button id="btn-mode-morpion" class="mode">Le morpion de MENACE</button>
+  </nav>
+
+  <section class="recette">
+    <h2>La recette</h2>
+    <ol>
+      <li>Une <strong>boîte</strong> pour chaque situation du jeu.</li>
+      <li>Dans la boîte, des <strong>perles de couleur</strong> : une couleur par coup possible.</li>
+      <li>Pour jouer, la machine <strong>tire une perle au hasard</strong> dans la boîte de la situation. Elle joue le coup de cette couleur.</li>
+      <li>À la fin : <strong>gagné</strong> → on ajoute des perles de la couleur jouée dans chaque boîte utilisée. <strong>Perdu</strong> → on en retire. <span id="txt-nul">&nbsp;</span></li>
+    </ol>
+  </section>
+
+  <!-- ===== MODE 1 : NIM ===== -->
+  <section id="panneau-nim">
+    <p class="consigne">Il y a <strong>10 allumettes</strong> sur la table. À tour de rôle, on en prend <strong>1 ou 2</strong>. <strong>Celui qui prend la dernière a gagné.</strong> La machine commence.</p>
+    <div id="table-nim" class="table-nim" aria-label="Allumettes sur la table"></div>
+    <div class="commandes">
+      <button id="nim-1">Prendre 1 allumette</button>
+      <button id="nim-2">Prendre 2 allumettes</button>
+    </div>
+    <p id="nim-msg" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="nim-rejouer">Nouvelle partie</button>
+    </div>
+
+    <h2 class="titre-bloc">Entraîne la machine</h2>
+    <p class="aide">Pour aller vite, la machine joue toute seule contre un adversaire automatique. Regarde les boîtes et la courbe.</p>
+    <div class="commandes">
+      <button id="nim-e-hasard" class="vert">100 parties contre un joueur au hasard</button>
+      <button id="nim-e-parfait" class="vert">100 parties contre un joueur parfait</button>
+      <button id="nim-raz">Effacer sa mémoire</button>
+    </div>
+    <p id="nim-stat" class="compteur"></p>
+    <svg id="nim-courbe" class="courbe" viewBox="0 0 600 220" role="img" aria-label="Courbe du pourcentage de victoires"></svg>
+    <p class="legende-courbe"><span class="trait" style="background:var(--vert)"></span> Parties gagnées par la machine (sur les 20 dernières)</p>
+
+    <h2 class="titre-bloc">Les boîtes de la machine</h2>
+    <p class="aide">Une boîte par nombre d'allumettes restantes. <span class="perle p1"></span> = prendre 1 · <span class="perle p2"></span> = prendre 2. La boîte éclairée est celle qui vient de servir.</p>
+    <div id="nim-boites" class="boites"></div>
+    <section id="nim-bilan" class="bilan" hidden></section>
+  </section>
+
+  <!-- ===== MODE 2 : MORPION ===== -->
+  <section id="panneau-morpion" hidden>
+    <p class="consigne">La machine joue <strong>X</strong> et commence. Tu joues <strong>O</strong>. Trois en ligne gagnent. Chaque situation a sa boîte (<span id="m-nb-boites">…</span> boîtes, car on regroupe les situations qui se ressemblent par rotation ou miroir).</p>
+    <div class="duo">
+      <div>
+        <h2>La partie</h2>
+        <div id="m-grille" class="m-grille" aria-label="Grille de morpion"></div>
+        <p id="m-msg" class="message" aria-live="polite"></p>
+        <div class="commandes"><button id="m-rejouer">Nouvelle partie</button></div>
+      </div>
+      <div>
+        <h2>La boîte utilisée</h2>
+        <svg id="m-boite" class="m-boite" viewBox="0 0 300 300" role="img" aria-label="Boîte de la situation : perles sur les cases libres"></svg>
+        <p class="aide">Plus une perle est grosse, plus la machine a de chances de jouer sur cette case. Le nombre est le nombre de perles.</p>
+      </div>
+    </div>
+
+    <h2 class="titre-bloc">Entraîne la machine</h2>
+    <p class="aide">Contre un joueur <strong>parfait</strong>, le mieux qu'on puisse faire est le <strong>match nul</strong> : il ne se trompe jamais. Contre le hasard, la machine peut gagner.</p>
+    <div class="commandes">
+      <button class="vert" data-n="500" data-adv="hasard">500 parties contre le hasard</button>
+      <button class="vert" data-n="2000" data-adv="hasard">2 000 parties contre le hasard</button>
+    </div>
+    <div class="commandes sous">
+      <button class="vert" data-n="500" data-adv="parfait">500 parties contre un joueur parfait</button>
+      <button class="vert" data-n="2000" data-adv="parfait">2 000 parties contre un joueur parfait</button>
+      <button id="m-raz">Effacer sa mémoire</button>
+    </div>
+    <p id="m-stat" class="compteur"></p>
+    <svg id="m-courbe" class="courbe" viewBox="0 0 600 220" role="img" aria-label="Courbe des victoires, nuls et défaites"></svg>
+    <p class="legende-courbe">
+      <span class="trait" style="background:var(--vert)"></span> Victoires de la machine
+      <span class="trait" style="background:#3b7dd8"></span> Nuls
+      <span class="trait" style="background:var(--accent)"></span> Défaites
+      (sur les 50 dernières parties)
+    </p>
+    <section id="m-bilan" class="bilan" hidden></section>
+  </section>
+
+  <aside class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <p>C'est le même principe, en beaucoup plus grand, qui a appris le jeu de go à AlphaGo : il a joué des millions de parties contre lui-même, en ajustant ses choix selon qu'il gagnait ou perdait. C'est aussi ce qui entraîne des robots à marcher : ils essaient, tombent ou avancent, et gardent ce qui marche. On appelle cela l'<strong>apprentissage par renforcement</strong>. Prochaine fiche : « Deviner le mot suivant ».</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

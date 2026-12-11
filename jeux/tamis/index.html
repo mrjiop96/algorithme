@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tamis à nombres — le crible d'Ératosthène</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="principal">
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le tamis à nombres</h1>
+  <p class="sous-titre">Un nombre premier ne se divise que par 1 et par lui-même. Pour les trouver tous, un savant grec (Ératosthène, vers −240) a inventé un tamis : on barre, et ce qui reste est premier.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">Toi, tu tamises</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi tamise</button>
+  </nav>
+
+  <nav class="niveaux" aria-label="Niveau">
+    <button class="niveau actif" data-n="100">1 à 100</button>
+    <button class="niveau" data-n="400">1 à 400</button>
+    <button class="niveau" data-n="1000">Défi : 1 à 1&nbsp;000</button>
+  </nav>
+
+  <section id="panneau-toi">
+    <p class="consigne">Clique sur le <strong>plus petit nombre pas encore barré</strong> : il est premier. Ses multiples seront barrés.</p>
+    <label class="option"><input type="checkbox" id="chk-actif" checked> Je barre moi-même les multiples de 2 et de 3, en comptant</label>
+  </section>
+
+  <section id="panneau-ordi" hidden>
+    <p class="consigne">Regarde l'ordinateur appliquer la recette, un premier après l'autre.</p>
+    <div class="commandes">
+      <button id="btn-lecture" class="vert">▶ Lancer</button>
+      <button id="btn-pas">Un premier à la fois</button>
+      <label>Vitesse
+        <select id="vitesse"><option value="2.5">Lente</option><option value="1" selected>Normale</option><option value="0.2">Rapide</option></select>
+      </label>
+    </div>
+  </section>
+
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <section id="panneau-question" class="question" hidden>
+    <p id="question-texte"></p>
+    <div class="commandes">
+      <button id="btn-oui">Oui, je continue</button>
+      <button id="btn-non" class="vert">Non, on s'arrête</button>
+    </div>
+  </section>
+
+  <p id="zone-reste" hidden><button id="btn-reste">Barre la suite pour moi</button></p>
+
+  <p class="compteur">Premiers trouvés&nbsp;: <strong id="c-premiers">0</strong> &nbsp;·&nbsp; Nombres barrés&nbsp;: <strong id="c-barres">0</strong> &nbsp;·&nbsp; Opérations&nbsp;: <strong id="c-ops">0</strong></p>
+
+  <div id="grille" class="grille"></div>
+  <p id="survol" class="survol">&nbsp;</p>
+  <div id="legende" class="legende"></div>
+
+  <section id="bilan" class="bilan" hidden></section>
+
+  <aside class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <p>Les très grands nombres premiers (des centaines de chiffres) protègent tes paiements sur Internet. Multiplier deux géants premiers est facile ; retrouver les deux de départ est presque impossible. On y revient au chapitre&nbsp;5, « Le cadenas ouvert ».</p>
+  </aside>
+
+  <button id="btn-rejouer" class="rejouer">Nouvelle partie</button>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

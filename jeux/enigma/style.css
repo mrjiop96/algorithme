@@ -1,0 +1,116 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+  --bleu: #3d6d94;
+  --rouge: #c0392b;
+  --w: 28px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--fond); color: var(--encre); }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px auto 20px; opacity: .75; max-width: 620px; }
+.modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border: 2px solid var(--encre); background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px; }
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.mode.actif { background: var(--encre); color: #fff; }
+.vert { border-color: var(--vert); color: var(--vert); }
+.vert:hover { background: var(--vert); color: #fff; }
+[hidden] { display: none !important; }
+.consigne { margin: 10px auto 8px; max-width: 640px; }
+.commandes { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.decalage { font-size: 1.1rem; min-width: 10em; }
+.message { min-height: 2.6em; font-size: 1.1rem; font-weight: 600; margin: 8px 0 4px; }
+.message.petit { min-height: 1.4em; font-size: .95rem; margin: 2px 0; }
+.message.bravo { color: var(--vert); }
+.message.non { color: #b3402a; }
+.champ { text-align: left; margin: 12px 0 4px; font-weight: 600; display: block; }
+.texte { text-align: left; font-family: Consolas, "Courier New", monospace; font-size: 1.05rem; line-height: 1.55; letter-spacing: 1px; margin: 4px 0; padding: 10px 12px; background: #fff; border: 2px solid var(--gris); border-radius: 10px; word-break: break-all; min-height: 3em; }
+.texte.sortie { border-color: var(--accent); }
+.titre-bloc { margin: 28px 0 0; font-size: 1.3rem; }
+
+/* Réglage : rotors + tableau */
+.reglage { display: flex; gap: 18px; justify-content: center; align-items: flex-end; flex-wrap: wrap; margin: 8px 0 0; }
+.rotors { display: flex; gap: 10px; justify-content: center; }
+.rotor { background: #fff; border: 2px solid var(--encre); border-radius: 12px; padding: 4px 8px 6px; min-width: 76px; }
+.rotor .nom { font-size: .75rem; opacity: .7; display: block; }
+.rotor .fen { display: block; font-family: Consolas, "Courier New", monospace; font-weight: 700; font-size: 2rem; line-height: 1.15; background: var(--fond); border-radius: 6px; margin: 2px 0; border: 2px solid var(--gris); }
+.rotor .fen.tourne { animation: tourne .35s ease-out; }
+@keyframes tourne { 0% { transform: translateY(-60%); opacity: .2; background: #fde3d4; } 100% { transform: none; opacity: 1; } }
+.rotor .fl { display: flex; justify-content: center; gap: 4px; }
+.rotor .fl button { padding: 0 8px; border-radius: 6px; font-size: .85rem; line-height: 1.4; }
+.rotor .dep { font-size: .72rem; opacity: .7; display: block; margin-top: 3px; }
+.prises { display: block; text-align: left; font-weight: 600; font-size: .9rem; }
+.prises input { display: block; margin-top: 4px; font: inherit; font-family: Consolas, "Courier New", monospace; font-size: 1.05rem; text-transform: uppercase; width: 220px; max-width: 100%; padding: 6px 10px; border: 2px solid var(--encre); border-radius: 10px; background: #fff; color: var(--encre); }
+
+/* Lampes et touches */
+.lampes, .touches { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0; }
+.rang { display: flex; gap: 6px; justify-content: center; }
+.lampe { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gris); background: #3a3a3a; color: #8a8a8a; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .95rem; transition: background .25s, color .25s, box-shadow .25s; }
+.lampe.on { background: #ffd84a; color: var(--encre); border-color: #f1b400; box-shadow: 0 0 14px 5px rgba(255, 200, 40, .75); }
+.touches button { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-weight: 700; font-size: .95rem; }
+.touches button.appui { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Schéma */
+.schema-bloc { margin: 12px 0 0; }
+.schema { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; background: #fff; border: 2px solid var(--gris); border-radius: 10px; }
+.schema text { font-size: 9px; fill: var(--encre); text-anchor: middle; }
+.schema text.ligne-nom { font-size: 10px; font-weight: 700; }
+.schema text.lettre { font-size: 8px; text-anchor: end; fill: #8a857c; }
+.schema text.lettre.vive { fill: var(--encre); font-weight: 700; }
+.schema rect.boite { fill: #f7f3ea; stroke: var(--encre); stroke-width: 1.5; }
+.schema .fil-a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linejoin: round; }
+.schema .fil-r { stroke: var(--bleu); stroke-width: 2.2; fill: none; stroke-dasharray: 6 3; stroke-linejoin: round; }
+.schema .rang-l { stroke: #e6dfd2; stroke-width: .6; }
+.schema circle.pa { fill: var(--accent); }
+.schema circle.pr { fill: var(--bleu); }
+.trajet { font-family: Consolas, "Courier New", monospace; font-size: .95rem; min-height: 1.5em; margin: 4px auto; max-width: 600px; word-spacing: 2px; }
+.legende { margin: 2px 0; font-size: .85rem; opacity: .8; }
+.pt { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--accent); vertical-align: middle; }
+.pt.bleu { border-top: 3px dashed var(--bleu); }
+
+/* Encarts */
+.encart { margin: 24px auto 0; max-width: 640px; text-align: left; background: #fff; border-left: 6px solid var(--accent); border-radius: 10px; padding: 12px 18px; }
+.encart h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.encart p { margin: 6px 0; }
+#fin { margin-top: 32px; }
+
+/* Faille : piste */
+.piste { position: relative; text-align: left; background: #fff; border: 2px solid var(--encre); border-radius: 10px; padding: 8px 8px 10px; overflow: hidden; touch-action: pan-y; user-select: none; }
+.ligne { display: flex; height: calc(var(--w) * 1.25); }
+.ligne + .ligne { margin-top: 8px; }
+.glisse { cursor: grab; width: max-content; transition: transform .12s ease-out; }
+.glisse.tire { cursor: grabbing; transition: none; }
+.cel { width: var(--w); height: calc(var(--w) * 1.25); display: flex; align-items: center; justify-content: center; font-family: Consolas, "Courier New", monospace; font-weight: 700; font-size: calc(var(--w) * .62); border: 1px solid var(--gris); border-radius: 5px; margin-right: 0; background: #fff; }
+.cel.rouge { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.glisse .cel { background: #fde3d4; border-color: var(--accent); }
+.glisse .cel.rouge { background: var(--rouge); color: #fff; }
+.pastilles { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+.pastilles button { width: 26px; height: 26px; padding: 0; font-size: .72rem; border-radius: 6px; border-width: 2px; border-color: var(--gris); }
+.pastilles button.vu-non { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.pastilles button.vu-oui { background: var(--vert); border-color: var(--vert); color: #fff; }
+.pastilles button.ici { box-shadow: 0 0 0 3px var(--encre); }
+
+/* Bombe */
+.bombe-rotors .rotor { min-width: 70px; }
+.compteur { font-size: 1.2rem; margin: 8px 0 4px; }
+.barre-fond { max-width: 420px; height: 12px; background: var(--gris); border-radius: 6px; margin: 4px auto 8px; overflow: hidden; }
+.barre-remplie { height: 100%; width: 0; background: var(--accent); }
+
+@media (max-width: 480px) {
+  :root { --w: 17px; }
+  h1 { font-size: 2rem; }
+  main { padding: 16px 8px 40px; }
+  .rang { gap: 3px; }
+  .lampe, .touches button { width: 31px; height: 31px; font-size: .85rem; }
+  .rotor { min-width: 66px; padding: 4px; }
+  .rotors { gap: 6px; }
+  .pastilles button { width: 22px; height: 22px; font-size: .65rem; }
+  .piste { padding: 6px 4px 8px; }
+}

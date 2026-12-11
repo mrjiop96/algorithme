@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranger ses cartes — le tri par insertion</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Ranger ses cartes</h1>
+  <p class="sous-titre">Du plus petit au plus grand, une carte après l'autre : c'est le tri par insertion.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">À toi de ranger</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi range</button>
+  </nav>
+
+  <section id="panneau-toi">
+    <p class="consigne">Clique sur une carte : elle échange sa place avec sa voisine de gauche.</p>
+  </section>
+
+  <section id="panneau-ordi" hidden>
+    <div class="commandes">
+      <button id="btn-pas">Pas suivant</button>
+      <button id="btn-auto">Lecture auto</button>
+      <label>Vitesse
+        <select id="vitesse">
+          <option value="1300">Lente</option>
+          <option value="750" selected>Normale</option>
+          <option value="350">Rapide</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <div id="table" class="table" aria-label="Les cartes"><div id="zone" class="zone"></div></div>
+
+  <p id="message" class="message" aria-live="polite"></p>
+  <p class="compteur" id="compteur-toi">Échanges : <strong id="nb-echanges">0</strong></p>
+  <p class="compteur" id="compteur-ordi" hidden>Comparaisons : <strong id="nb-comp">0</strong> &nbsp;·&nbsp; Échanges : <strong id="nb-ech-ordi">0</strong></p>
+
+  <button id="btn-rejouer" class="rejouer">Nouvelle donne</button>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

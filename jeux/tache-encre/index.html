@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tache d'encre — le plus court chemin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖋️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La tache d'encre</h1>
+  <p class="sous-titre">Trouve le plus court chemin de D à A, puis regarde l'encre le chercher, vague après vague.</p>
+
+  <label class="choix-niveau">Niveau
+    <select id="niveau">
+      <option value="facile">Facile</option>
+      <option value="moyen" selected>Moyen</option>
+      <option value="difficile">Difficile (brouillard)</option>
+    </select>
+  </label>
+  <p id="consigne" class="consigne"></p>
+  <p id="message" class="message" aria-live="polite">Pas : <strong id="nb-pas">0</strong></p>
+
+  <div id="labyrinthe" class="labyrinthe" role="grid" aria-label="Labyrinthe"></div>
+
+  <p id="explication" class="explication" aria-live="polite"></p>
+
+  <div class="actions">
+    <button id="btn-encre" class="vert">Lancer l'encre</button>
+    <button id="btn-recommencer">Recommencer</button>
+    <button id="btn-nouveau">Nouveau labyrinthe</button>
+  </div>
+  <div class="reglages">
+    <label>Vitesse
+      <select id="vitesse">
+        <option value="700">Lente</option>
+        <option value="300" selected>Normale</option>
+        <option value="90">Rapide</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="case-murs"> Poser des murs</label>
+  </div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

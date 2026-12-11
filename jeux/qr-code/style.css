@@ -1,0 +1,94 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+  --bleu: #3d6d94;
+  --rouge: #c0392b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--fond); color: var(--encre); }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px auto 20px; opacity: .75; max-width: 620px; }
+.modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border: 2px solid var(--encre); background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px; }
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.mode.actif, .pinceau.actif, button[aria-pressed="true"] { background: var(--encre); color: #fff; }
+[hidden] { display: none !important; }
+.consigne { margin: 10px auto 4px; max-width: 620px; }
+.commandes { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.message { min-height: 4.6em; font-size: 1.1rem; font-weight: 600; margin: 8px auto 4px; max-width: 620px; }
+.message.bravo { color: var(--vert); }
+.message.non { color: #b3402a; }
+.petit { font-size: .95rem; opacity: .8; }
+.champ { text-align: left; margin: 14px 0 4px; font-weight: 600; display: block; }
+.titre-bloc { margin: 0 0 6px; font-weight: 600; }
+.texte { font-family: Consolas, "Courier New", monospace; font-size: 1.15rem; letter-spacing: 1px; margin: 4px 0; padding: 10px 12px; background: #fff; border: 2px solid var(--gris); border-radius: 10px; word-break: break-word; min-height: 3em; }
+.texte.sortie { border-color: var(--accent); }
+.recette { max-width: 600px; margin: 0 auto 8px; text-align: left; background: #fff; border-radius: 10px; padding: 8px 16px; border: 2px solid var(--gris); }
+.recette summary { cursor: pointer; font-weight: 600; }
+.dessin { background: #fff; border: 2px solid var(--gris); border-radius: 10px; max-width: 460px; margin: 10px auto; padding: 6px; }
+.dessin svg { display: block; width: 100%; height: auto; font-family: "Segoe UI", system-ui, sans-serif; }
+
+.case { cursor: pointer; stroke: var(--encre); stroke-width: 2; }
+.case.noire { fill: var(--encre); }
+.case.blanche { fill: #fff; }
+.case.ctrl { stroke: var(--bleu); stroke-dasharray: 5 3; }
+.case.ctrl.blanche { fill: #e8f0f7; }
+.case.ctrl.noire { fill: #35546f; }
+.case:hover { stroke: var(--accent); }
+.cible { fill: none; stroke: var(--rouge); stroke-width: 4; pointer-events: none; }
+.bandeau { fill: rgba(192,57,43,.14); pointer-events: none; }
+.etat { font-weight: 700; font-size: 15px; }
+.etat.ok { fill: var(--vert); }
+.etat.mal { fill: var(--rouge); }
+.interro { font-size: 26px; font-weight: 700; fill: var(--rouge); pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+.cercle { fill-opacity: .13; stroke-width: 4; }
+.cercle.faux { fill-opacity: .3; stroke: var(--rouge); animation: clignote 1s ease-in-out infinite; }
+.cercle-nom { font-size: 15px; font-weight: 700; }
+.bit circle { fill: #fff; stroke: var(--encre); stroke-width: 3; cursor: pointer; }
+.bit.ctrl circle { stroke-dasharray: 6 3; fill: #f1ede4; }
+.bit text.v { text-anchor: middle; dominant-baseline: central; font-family: Consolas, "Courier New", monospace; font-weight: 700; font-size: 24px; fill: var(--encre); pointer-events: none; }
+.bit text.n { text-anchor: middle; font-size: 11px; fill: var(--encre); opacity: .7; pointer-events: none; }
+.bit:hover circle { stroke: var(--accent); }
+.bit.coupable circle { stroke: var(--rouge); stroke-width: 5; animation: clignote 1s ease-in-out infinite; }
+@keyframes clignote { 50% { opacity: .55; } }
+
+.ligne-texte { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.ligne-texte input { font: inherit; font-family: Consolas, "Courier New", monospace; padding: 7px 10px; border: 2px solid var(--encre); border-radius: 10px; width: 12em; text-transform: uppercase; }
+.zone-qr { display: flex; gap: 18px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin: 10px 0; }
+.qr-cadre { flex: 0 1 380px; background: #fff; border: 2px solid var(--gris); border-radius: 10px; padding: 6px; }
+.qr-cadre svg { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; user-select: none; }
+.tableau { flex: 1 1 250px; text-align: left; }
+.verdict { font-size: 1.25rem; font-weight: 700; margin: 0 0 6px; min-height: 3.2em; }
+.verdict.oui { color: var(--vert); }
+.verdict.non { color: var(--rouge); }
+.stats { margin: 8px 0 4px; line-height: 1.5; }
+.jauge { position: relative; height: 20px; background: #fff; border: 2px solid var(--gris); border-radius: 8px; overflow: hidden; }
+.jauge span { display: block; height: 100%; width: 0; background: var(--vert); transition: width .2s; }
+.jauge span.trop { background: var(--rouge); }
+.jauge i { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--encre); }
+.mots { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin: 4px 0; }
+.mot { width: 24px; height: 24px; border-radius: 5px; border: 2px solid var(--bleu); background: #cfe3f3; }
+.mot.ec { border-color: var(--vert); background: #cfe9da; }
+.mot.touche { background: var(--accent); border-color: var(--accent); }
+.leg { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 2px solid; vertical-align: -2px; margin-right: 3px; }
+.l-msg { border-color: var(--bleu); background: #cfe3f3; }
+.l-ec { border-color: var(--vert); background: #cfe9da; }
+.l-ok { border-color: var(--gris); background: #fff; }
+.l-touche { border-color: var(--accent); background: var(--accent); }
+
+.encart { margin: 28px auto 0; max-width: 620px; text-align: left; background: #fff; border-left: 6px solid var(--accent); border-radius: 10px; padding: 12px 18px; }
+.encart h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.encart p { margin: 6px 0; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  main { padding: 16px 8px 40px; }
+  .mot { width: 20px; height: 20px; }
+}

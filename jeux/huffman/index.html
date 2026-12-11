@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le code Morse malin — le codage de Huffman</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le code Morse malin</h1>
+  <p class="sous-titre">Pour envoyer un message en 0 et 1, donne des codes courts aux lettres fréquentes et des codes longs aux lettres rares. En 1952, un étudiant a trouvé la meilleure recette possible.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">Toi, tu construis l'arbre</button>
+    <button id="btn-mode-decoder" class="mode">Décoder</button>
+    <button id="btn-mode-texte" class="mode">Ton message</button>
+  </nav>
+
+  <details class="recette">
+    <summary>La recette de Huffman</summary>
+    <ol>
+      <li>Compte chaque lettre.</li>
+      <li>Mets chaque lettre dans un petit sac, avec son nombre.</li>
+      <li>Prends les <strong>deux sacs les plus légers</strong> et réunis-les dans un nouveau sac (poids = la somme).</li>
+      <li>Recommence jusqu'à n'avoir plus qu'un seul sac.</li>
+      <li>Le chemin depuis le sommet donne le code : gauche = 0, droite = 1.</li>
+    </ol>
+  </details>
+
+  <section id="panneau-toi">
+    <p class="consigne">Message à coder : <strong id="t-message" class="msg"></strong><br>
+      Clique sur les <strong>deux sacs les plus légers</strong> pour les réunir. (␣ = l'espace.)</p>
+    <div id="t-jetons" class="jetons" aria-live="polite"></div>
+    <p id="t-info" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="t-indice">Indice</button>
+      <button id="t-autre">Autre message</button>
+      <button id="t-recommence">Recommencer</button>
+    </div>
+    <div id="t-resultat" class="resultat" hidden></div>
+  </section>
+
+  <section id="panneau-decoder" hidden>
+    <p class="consigne">Voici un message reçu en 0 et 1, et l'arbre. Pars du sommet, suis chaque bit : <strong>0 = à gauche, 1 = à droite</strong>. Quand tu arrives au bout d'une branche, tu as une lettre.</p>
+    <div id="d-arbre" class="arbre"></div>
+    <p class="champ">Bits reçus</p>
+    <div id="d-bits" class="bits" aria-label="Bits reçus"></div>
+    <div class="commandes">
+      <button id="d-0" class="gros">0 ← gauche</button>
+      <button id="d-1" class="gros">1 → droite</button>
+    </div>
+    <p class="champ">Message lu</p>
+    <p id="d-sortie" class="texte sortie"></p>
+    <p id="d-info" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="d-anime">Regarde faire</button>
+      <button id="d-autre">Autre message</button>
+      <button id="d-recommence">Recommencer</button>
+    </div>
+    <aside id="d-fin" class="encart" hidden>
+      <h2>Pas besoin de pause</h2>
+      <p>Chaque lettre est au bout d'une branche : un code n'est donc jamais le début d'un autre. On sait toujours où une lettre s'arrête.</p>
+      <p>Le Morse, lui, a besoin de pauses : E est « · » et I est « ·· ». Sans pause, « ·· » veut dire I ou EE ?</p>
+    </aside>
+  </section>
+
+  <section id="panneau-texte" hidden>
+    <label class="champ" for="x-entree">Écris ton message</label>
+    <textarea id="x-entree" rows="2" maxlength="200">LE CODE MORSE MALIN</textarea>
+    <div class="commandes">
+      <button id="x-pas">Pas à pas</button>
+      <button id="x-lecture">Lecture</button>
+      <button id="x-tout">Tout d'un coup</button>
+    </div>
+    <div id="x-jetons" class="jetons passifs"></div>
+    <p id="x-info" class="message" aria-live="polite"></p>
+    <div id="x-resultat" class="resultat" hidden></div>
+  </section>
+
+  <aside id="fin" class="encart">
+    <h2>Dans la vraie vie</h2>
+    <p>Les fichiers ZIP, les photos JPEG et la musique MP3 utilisent le codage de Huffman à leur dernière étape. C'est lui qui allège la photo que tu envoies à un ami (on y revient au chapitre 5).</p>
+    <p>David Huffman l'a trouvé en 1952, comme devoir d'étudiant. Son professeur n'avait pas réussi à le trouver lui-même.</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

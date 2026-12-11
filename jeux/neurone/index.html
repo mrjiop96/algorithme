@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le neurone qui apprend — le perceptron</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le neurone qui apprend</h1>
+  <p class="sous-titre">Comment une machine peut-elle distinguer un chat d'un chien sans qu'on lui explique comment faire ? En 1958, Frank Rosenblatt a inventé le perceptron : un « neurone » artificiel qui apprend de ses erreurs. Il ne garde pas les exemples : il retient quelques nombres, ses <strong>poids</strong>.</p>
+
+  <details class="idee" open>
+    <summary>L'idée en trois phrases</summary>
+    <p>Le neurone reçoit des nombres (ici la taille et la longueur des oreilles d'un animal). Il multiplie chacun par un <strong>poids</strong> (l'importance qu'il lui donne), additionne tout, ajoute un petit nombre de départ (le <strong>biais</strong>), et répond « chien » si le total est positif, « chat » sinon. Apprendre, c'est trouver les bons poids.</p>
+  </details>
+
+  <nav class="modes">
+    <button id="btn-mode-neurone" class="mode actif">Le neurone</button>
+    <button id="btn-mode-appris" class="mode">Il apprend tout seul</button>
+    <button id="btn-mode-limite" class="mode">La limite… et la solution</button>
+  </nav>
+
+  <section id="panneau-neurone">
+    <p class="consigne">Règle les trois curseurs pour que la ligne sépare tous les chats (bleu) de tous les chiens (orange). Clique sur un point pour voir le calcul du neurone.</p>
+    <div class="curseurs">
+      <label>Poids de la taille <output id="o-w1"></output><input type="range" id="c-w1" min="-6" max="6" step="0.1" value="1"></label>
+      <label>Poids des oreilles <output id="o-w2"></output><input type="range" id="c-w2" min="-6" max="6" step="0.1" value="1"></label>
+      <label>Biais <output id="o-b"></output><input type="range" id="c-b" min="-6" max="6" step="0.1" value="-1"></label>
+    </div>
+    <div class="commandes"><button id="btn-nouveau">Un autre défi</button></div>
+  </section>
+
+  <section id="panneau-appris" hidden>
+    <p class="consigne">Le neurone part avec des poids au hasard. On lui montre un animal à la fois. S'il se trompe, il déplace un tout petit peu ses poids dans le bon sens. Clique sur le graphique pour ajouter un animal pendant qu'il apprend.</p>
+    <div class="commandes">
+      <button id="btn-pas" class="vert">Un pas</button>
+      <button id="btn-lecture">▶ Lecture</button>
+      <label>Vitesse
+        <select id="vitesse">
+          <option value="0">Lente</option>
+          <option value="1" selected>Moyenne</option>
+          <option value="2">Rapide</option>
+        </select>
+      </label>
+    </div>
+    <div class="commandes">
+      <span>Un clic ajoute :</span>
+      <button id="btn-ajout-chat" class="choix actif">un chat</button>
+      <button id="btn-ajout-chien" class="choix">un chien</button>
+      <button id="btn-recommence">Recommencer</button>
+      <button id="btn-nouveaux">Nouveaux animaux</button>
+    </div>
+  </section>
+
+  <section id="panneau-limite" hidden>
+    <p class="consigne">Le « OU exclusif » : la réponse est « oui » quand <em>une seule</em> des deux entrées est allumée. Les points orange sont dans deux coins opposés, les bleus dans les deux autres. Essaie avec une seule ligne !</p>
+    <div class="commandes">
+      <button id="btn-sub-un" class="choix actif">Un seul neurone</button>
+      <button id="btn-sub-reseau" class="choix">Un petit réseau (2-4-1)</button>
+      <label>Problème
+        <select id="sel-jeu">
+          <option value="damier">Le damier (OU exclusif)</option>
+          <option value="cercle">Le cercle</option>
+        </select>
+      </label>
+    </div>
+    <div class="commandes">
+      <button id="btn-pas3" class="vert">Un pas</button>
+      <button id="btn-lecture3">▶ Lecture</button>
+      <label>Vitesse
+        <select id="vitesse3">
+          <option value="0">Lente</option>
+          <option value="1" selected>Moyenne</option>
+          <option value="2">Rapide</option>
+        </select>
+      </label>
+      <button id="btn-recommence3">Recommencer</button>
+    </div>
+  </section>
+
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <canvas id="graphe" class="graphe" width="460" height="460" role="img" aria-label="Graphique des points et de la ligne de séparation"></canvas>
+  <p class="legende" id="legende"></p>
+
+  <p id="compteurs" class="compteur" aria-live="polite"></p>
+  <div id="histo-zone" class="histo-zone" hidden>
+    <p class="petit">Nombre d'erreurs au fil du temps</p>
+    <canvas id="histo" width="460" height="70"></canvas>
+  </div>
+
+  <svg id="schema" class="schema" viewBox="0 0 640 295" role="img" aria-label="Schéma du neurone : entrées, poids, somme, sortie"></svg>
+  <p id="calcul" class="calcul-txt" aria-live="polite"></p>
+
+  <div id="histoire" class="histoire" hidden>
+    <h2>Pourquoi l'histoire a failli s'arrêter</h2>
+    <p>En 1969, Marvin Minsky et Seymour Papert ont démontré qu'un neurone seul ne peut tracer qu'une ligne droite. Le OU exclusif lui est donc impossible. Beaucoup de chercheurs en ont conclu que cette voie était sans avenir, et les financements ont fondu pendant des années.</p>
+    <p>La solution : mettre des neurones <strong>en couches</strong>. Chaque neurone du milieu trace une ligne, et le dernier neurone combine ces lignes. La frontière devient courbe. Pour régler tous les poids, on mesure l'erreur à la sortie puis on la renvoie en arrière dans le réseau : c'est la <strong>rétropropagation</strong>.</p>
+  </div>
+
+  <aside class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <ul>
+      <li><strong>C'est exactement ça.</strong> Les réseaux de neurones d'aujourd'hui sont des neurones comme celui-ci, empilés en couches, avec des milliards de poids au lieu de trois.</li>
+      <li><strong>Ce qu'ils font.</strong> Reconnaître un visage sur un téléphone, traduire un texte, aider une voiture à voir les piétons.</li>
+      <li><strong>Et la mémoire ?</strong> Contrairement aux « plus proches voisins », le réseau ne garde aucun exemple : tout ce qu'il a appris est dans ses poids.</li>
+    </ul>
+    <p class="suite">Ici, on lui donne la bonne réponse à chaque fois. Et si on lui donnait seulement une récompense ? C'est la fiche suivante : les boîtes d'allumettes.</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

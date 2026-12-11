@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deviner le mot suivant — des chaînes de Markov à l'IA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Deviner le mot suivant</h1>
+  <p class="sous-titre">Quand une IA comme ChatGPT écrit, elle fait une seule chose : deviner le mot suivant, puis encore le suivant, puis encore. Ce qui change d'une méthode à l'autre, c'est <em>comment</em> elle devine. On commence avec un simple dé.</p>
+
+  <nav class="modes">
+    <button id="btn-m1" class="mode actif">Le dé à mots</button>
+    <button id="btn-m2" class="mode">Regarder plus loin</button>
+    <button id="btn-m3" class="mode">Comment fait ChatGPT ?</button>
+    <button id="btn-m4" class="mode">Fin du parcours</button>
+  </nav>
+
+  <!-- ========== Mode 1 ========== -->
+  <section id="m1">
+    <p class="consigne">Voici un petit livre : une histoire de <strong>petit train</strong>, <span id="nb-mots">1 700</span> mots. En 1913, le mathématicien russe Andreï Markov a compté les lettres d'un poème de Pouchkine pour voir quelle lettre suit quelle lettre. Ici, on compte les <strong>mots</strong>. Après un mot, quels mots viennent, et combien de fois ?</p>
+
+    <div class="phrase-boite">
+      <div id="phrase1" class="phrase" aria-live="polite"></div>
+    </div>
+    <div class="commandes">
+      <button id="lancer" class="vert">🎲 Lancer le dé</button>
+      <button id="dix">10 mots d'un coup</button>
+      <button id="test1000">1 000 tirages</button>
+      <button id="recommencer">Recommencer</button>
+    </div>
+
+    <div class="tableau">
+      <p class="titre-tab">Dans le livre, après « <strong id="ctx1"></strong> », il y a :</p>
+      <div id="barres1" class="barres"></div>
+      <div class="de" aria-label="Le dé pesé : chaque mot occupe une part proportionnelle à ses comptes">
+        <div id="bande1" class="bande"></div>
+        <div id="marque1" class="marque"></div>
+      </div>
+      <p class="legende">Le dé est « pesé » : plus un mot est fréquent, plus sa part est large. <span id="msg1"></span></p>
+    </div>
+
+    <div class="temp">
+      <label>Température du dé
+        <input type="range" id="temp1" min="0.1" max="2" step="0.1" value="1">
+      </label>
+      <span class="temp-val"></span>
+    </div>
+    <p id="verdict1" class="verdict">Ça ressemble à du français par petits bouts, mais ça ne veut rien dire : le dé ne regarde que le dernier mot. Il ne sait pas de quoi parle la phrase.</p>
+  </section>
+
+  <!-- ========== Mode 2 ========== -->
+  <section id="m2" hidden>
+    <p class="consigne">Et si le dé regardait <strong>plus de mots en arrière</strong> ? Choisis sa mémoire, puis écris une phrase. Les mots qui sont <mark class="copie">recopiés du livre</mark> (au moins 8 mots ou signes de suite, identiques) sont surlignés.</p>
+    <div class="commandes">
+      <span class="etiq">Mémoire :</span>
+      <button class="mem" data-k="1">1 mot</button>
+      <button class="mem" data-k="2">2 mots</button>
+      <button class="mem" data-k="3">3 mots</button>
+      <button class="mem" data-k="4">4 mots</button>
+      <button id="ecrire" class="vert">Écrire une phrase</button>
+    </div>
+    <div class="phrase-boite"><div id="phrase2" class="phrase" aria-live="polite"></div></div>
+    <div class="jauge-boite">
+      <div class="jauge-titre">Phrase recopiée du livre à <strong id="pct2">0 %</strong></div>
+      <div class="jauge"><div id="jauge2"></div></div>
+      <p id="unique2" class="legende"></p>
+    </div>
+    <div class="temp">
+      <label>Température du dé
+        <input type="range" id="temp2" min="0.1" max="2" step="0.1" value="1">
+      </label>
+      <span class="temp-val"></span>
+    </div>
+    <div class="mesures">
+      <p class="titre-tab">Mesure sur 200 phrases écrites par le dé (température 1)</p>
+      <table id="tab-mesure"><thead><tr><th>Mémoire</th><th>Phrase recopiée</th><th>Situations à un seul choix</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p id="verdict2" class="verdict"></p>
+    <aside class="encart">
+      <h2>La leçon</h2>
+      <p>Plus le dé regarde loin, plus les phrases sont correctes. Mais avec 4 mots de mémoire, il n'a presque plus le choix : il <strong>recopie le livre</strong>. Un petit livre ne contient pas assez de situations différentes.</p>
+      <p>Pour écrire des phrases à la fois correctes <em>et</em> nouvelles, il faudrait un livre gigantesque. Ou une autre façon de deviner.</p>
+    </aside>
+  </section>
+
+  <!-- ========== Mode 3 ========== -->
+  <section id="m3" hidden>
+    <p class="consigne">Une IA comme ChatGPT fait <strong>la même chose que le dé</strong> : elle choisit le mot suivant parmi des mots possibles, avec des chances différentes. Seule la façon de calculer ces chances change. Voici quatre idées, très simplifiées.</p>
+
+    <article class="vignette">
+      <h2><span class="num">1</span> Au lieu de compter, un réseau qui apprend</h2>
+      <p>Notre dé garde un tableau de comptes. Une IA moderne n'a pas de tableau : elle a un <strong>énorme réseau de neurones</strong> (comme dans le jeu « Le neurone qui apprend », mais avec des milliards de réglages). On lui montre des textes immenses, mot après mot, et elle apprend à prédire le mot suivant. Pour les plus gros modèles actuels, cela se compte en <strong>milliers de milliards</strong> de morceaux de mots.</p>
+      <p class="chiffre">Notre livre : <strong id="nb-mots2">1 700</strong> mots. Un jeu d'apprentissage moderne : des milliers de milliards. Il faudrait aligner plusieurs <strong>milliards</strong> de petits livres comme celui-ci.</p>
+      <p>Grâce à ça, l'IA n'a pas besoin d'avoir déjà vu la même phrase : elle repère des ressemblances entre les mots, les phrases, les idées.</p>
+    </article>
+
+    <article class="vignette">
+      <h2><span class="num">2</span> L'attention : regarder tous les mots d'avant, et choisir</h2>
+      <p>Notre dé ne regarde que les derniers mots. Une IA regarde <strong>tous</strong> les mots d'avant et décide lesquels comptent pour deviner la suite. C'est ce qu'on appelle l'« attention ».</p>
+      <div class="commandes">
+        <button class="phr actif" data-i="0">Phrase A</button>
+        <button class="phr" data-i="1">Phrase B</button>
+      </div>
+      <p id="att-q" class="consigne"></p>
+      <svg id="att-svg" class="att" role="img" aria-label="Schéma de l'attention : chaque mot de la phrase est relié au mot à deviner"></svg>
+      <p id="att-msg" class="message" aria-live="polite"></p>
+      <p class="petit">Illustration : ces valeurs sont écrites à la main pour montrer l'idée. Ce n'est pas un vrai calcul d'IA.</p>
+    </article>
+
+    <article class="vignette">
+      <h2><span class="num">3</span> La température : un dé plus sage ou plus fou</h2>
+      <p>Une fois les chances calculées, l'IA tire au dé, comme nous. Un réglage, la <strong>température</strong>, décide si on suit les chances telles quelles, si on choisit toujours le mot le plus probable (sage), ou si on laisse sa chance aux mots rares (fou). Essaie sur notre dé à mots, mémoire 1 :</p>
+      <div class="temp">
+        <label>Température
+          <input type="range" id="temp3" min="0.1" max="2" step="0.1" value="1">
+        </label>
+        <span class="temp-val"></span>
+      </div>
+      <div id="barres3" class="barres"></div>
+      <div id="phrases3" class="phrases3"></div>
+    </article>
+
+    <article class="vignette">
+      <h2><span class="num">4</span> L'entraînement par récompense : répondre poliment et utilement</h2>
+      <p>Savoir finir les phrases ne suffit pas : l'IA doit aussi répondre de façon utile et polie. Pour ça, des personnes lisent ses réponses et disent « bonne » ou « mauvaise ». Les bonnes sont encouragées, les mauvaises découragées. C'est la même idée que la <strong>boîte d'allumettes qui joue</strong> : on ajoute des billes aux bons choix. À toi de jouer le rôle de la personne.</p>
+      <p class="consigne">Question posée : <em>« Comment cuire des pâtes ? »</em></p>
+      <div id="recomp" class="recomp"></div>
+      <p class="petit">Illustration très simplifiée : la vraie méthode est plus subtile, mais le principe est le même.</p>
+    </article>
+
+    <div class="commandes"><button id="vers-fin" class="vert">Voir la fin du parcours →</button></div>
+  </section>
+
+  <!-- ========== Mode 4 ========== -->
+  <section id="m4" hidden>
+    <h2 class="gros">Le chemin parcouru</h2>
+    <p class="consigne">Six chapitres, une seule idée qui revient : <strong>une recette</strong>, c'est-à-dire des étapes simples qu'on peut suivre sans réfléchir. Voici comment elle a grandi.</p>
+    <ol class="frise">
+      <li><span class="n">1</span><strong>Les premières recettes</strong><span>Des recettes écrites à la main : Euclide cherche le plus grand diviseur commun, al-Kindi compte les lettres.</span></li>
+      <li><span class="n">2</span><strong>Les machines à calculer</strong><span>Alan Turing imagine une machine qui suit n'importe quelle recette, pourvu qu'on la lui écrive.</span></li>
+      <li><span class="n">3</span><strong>Trouver son chemin</strong><span>Les recettes apprennent à explorer : l'encre qui s'étale, le chemin le moins cher, A*.</span></li>
+      <li><span class="n">4</span><strong>La Terre vue d'en haut</strong><span>Des cartes à plat, des côtes simplifiées, un zoom sans fin, un téléphone qui se repère grâce aux satellites.</span></li>
+      <li><span class="n">5</span><strong>Une journée avec ton téléphone</strong><span>Les recettes sont dans ta poche : mot qui se devine, correction, cadenas, QR code, classement.</span></li>
+      <li class="dernier"><span class="n">6</span><strong>Les machines qui apprennent</strong><span>Plus personne n'écrit la recette à la main : la machine apprend ses propres recettes, à partir d'exemples. Et elle devine le mot suivant.</span></li>
+    </ol>
+    <aside class="encart">
+      <h2>Le fil</h2>
+      <p>Des recettes écrites à la main, puis des machines qui les suivent, puis des chemins et des cartes, puis ton téléphone, et enfin des machines qui apprennent leurs propres recettes. Elles restent des recettes : on peut les regarder, les tester, les discuter. Maintenant, tu sais à quoi elles ressemblent de l'intérieur.</p>
+    </aside>
+    <div class="commandes"><a class="bouton" href="../../index.html">← Retour à l'accueil, tous les jeux</a></div>
+  </section>
+</main>
+<script src="livre.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>

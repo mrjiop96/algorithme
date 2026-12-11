@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La machine Enigma — un code qui change à chaque lettre</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La machine Enigma</h1>
+  <p class="sous-titre">1940. Chez César, une lettre était toujours codée pareil. Enigma change de code à chaque lettre. Pourtant, à Bletchley Park, Alan Turing et son équipe la cassent.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-machine" class="mode actif">La machine</button>
+    <button id="btn-mode-faille" class="mode">Trouver la faille</button>
+  </nav>
+
+  <section id="panneau-machine">
+    <p class="consigne">Tape des lettres sur le clavier (à la souris ou au clavier de ton ordinateur). À chaque lettre, les rotors tournent, puis une lampe s'allume.</p>
+
+    <div class="reglage">
+      <div class="rotors" id="m-rotors" role="group" aria-label="Position des rotors"></div>
+      <label class="prises">Tableau de connexions (facultatif)
+        <input id="m-prises" type="text" value="" placeholder="ex. AB CD EF" maxlength="40" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <p id="m-prises-msg" class="message petit" aria-live="polite"></p>
+
+    <div class="lampes" id="m-lampes" role="img" aria-label="Tableau de lampes"></div>
+    <div class="touches" id="m-touches" role="group" aria-label="Clavier"></div>
+
+    <figure class="schema-bloc">
+      <svg id="m-schema" class="schema" viewBox="0 0 520 345" role="img" aria-label="Trajet du courant dans la machine"></svg>
+      <figcaption id="m-trajet" class="trajet" aria-live="polite">Tape une lettre pour voir le trajet du courant.</figcaption>
+      <p class="legende"><span class="pt orange"></span> aller &nbsp; <span class="pt bleu"></span> retour</p>
+    </figure>
+
+    <p class="champ">Ce que tu as tapé</p>
+    <p id="m-tape" class="texte"></p>
+    <p class="champ">Ce que les lampes ont montré</p>
+    <p id="m-lu" class="texte sortie" aria-live="polite"></p>
+    <p id="m-info" class="message" aria-live="polite"></p>
+
+    <div class="commandes">
+      <button id="m-demo-a">Taper AAAAA</button>
+      <button id="m-retaper" class="vert">Retaper le message chiffré</button>
+      <button id="m-reset">Remettre au départ</button>
+    </div>
+
+    <aside class="encart">
+      <h2>Jamais elle-même</h2>
+      <p>Essaie : une lettre ne se code <strong>jamais</strong> en elle-même. Sur Enigma, le A ne peut pas allumer la lampe A. C'est à cause du réflecteur, qui renvoie le courant en arrière. Compteur : <strong id="m-compte">0</strong> lettre(s) codée(s), <strong id="m-memes">0</strong> tombée(s) sur elle-même.</p>
+      <p>Cela semble un détail. Mais c'est exactement la faille que les casseurs de codes vont utiliser.</p>
+    </aside>
+  </section>
+
+  <section id="panneau-faille" hidden>
+    <p class="consigne">Les Anglais interceptent ce message chiffré. Ils devinent qu'il contient un mot : <strong id="f-mot">WETTERBERICHT</strong> (« bulletin météo » en allemand). Ce mot deviné s'appelle un <em>crib</em>. Fais-le glisser sous le message.</p>
+
+    <div class="recu">
+      <p class="champ">Message intercepté</p>
+      <div class="piste" id="f-piste">
+        <div class="ligne" id="f-chiffre"></div>
+        <div class="ligne glisse" id="f-crib" aria-label="Le mot deviné, à faire glisser"></div>
+      </div>
+    </div>
+    <div class="commandes">
+      <button id="f-gauche" aria-label="Décaler le mot vers la gauche">◀</button>
+      <span class="decalage">Position <strong id="f-num">1</strong> sur <span id="f-total"></span></span>
+      <button id="f-droite" aria-label="Décaler le mot vers la droite">▶</button>
+    </div>
+    <div class="pastilles" id="f-pastilles" role="group" aria-label="Positions déjà regardées"></div>
+    <p id="f-message" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="f-valider" class="vert">C'est la seule position possible</button>
+    </div>
+
+    <div id="f-bombe" hidden>
+      <h2 class="titre-bloc">La machine « Bombe »</h2>
+      <p class="consigne">On sait où est le mot. Reste à trouver le réglage des rotors au départ : 26 × 26 × 26 = <strong>17 576</strong> possibilités. La Bombe les essaie toutes, très vite. Pour chacune, elle déchiffre et regarde si le mot apparaît.</p>
+      <div class="rotors bombe-rotors" id="b-rotors" aria-label="Réglage essayé"></div>
+      <p class="compteur">Réglages essayés : <strong id="b-compteur">0</strong> / 17 576</p>
+      <div class="barre-fond"><div id="b-barre" class="barre-remplie"></div></div>
+      <p class="champ">Ce que la Bombe lit à la place du mot</p>
+      <p id="b-essai" class="texte"></p>
+      <div class="commandes">
+        <button id="b-lancer" class="vert">Lancer la Bombe</button>
+      </div>
+      <div id="b-resultat" hidden>
+        <p class="champ">Message déchiffré (le X remplace l'espace)</p>
+        <p id="b-clair" class="texte sortie"></p>
+        <p id="b-bilan" class="message bravo"></p>
+      </div>
+    </div>
+  </section>
+
+  <aside id="fin" class="encart">
+    <h2>Beaucoup de réglages, une seule faille</h2>
+    <p>Avec 3 rotors choisis parmi 5, leurs positions et un tableau de 10 fiches, Enigma offrait environ <strong id="n-total"></strong> réglages possibles. C'est environ <strong>159 milliards de milliards</strong>. César n'en avait que <strong>25</strong>.</p>
+    <p>Et pourtant, une seule faille a suffi : une lettre ne se code jamais en elle-même. Avec un mot deviné, cette faille élimine presque toutes les positions. Ensuite, une machine qui essaie très vite fait le reste.</p>
+    <p>Retiens-le : <strong>la faille + une machine qui essaie vite = Enigma cassée.</strong></p>
+  </aside>
+</main>
+<script src="moteur.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>

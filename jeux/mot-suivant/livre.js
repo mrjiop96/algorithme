@@ -1,0 +1,47 @@
+/* Le petit livre : un conte original écrit pour ce jeu (pas de texte sous droits). */
+var LIVRE =
+"Le voyage du petit train. " +
+"Il était une fois un petit train rouge qui vivait dans une grande gare, au bord de la mer. Chaque matin, le petit train se réveillait avec le soleil. Il toussait un peu, il sifflait deux fois, et il partait vers la montagne. " +
+"Le train n’était pas très grand, mais il était courageux. Sur son dos, il portait des lettres, des paniers de pommes et des enfants qui riaient. Le chef de gare, un homme gentil avec une grande moustache, lui disait chaque jour : « Bon voyage, petit train. Reviens avant la nuit. » " +
+"Un matin de printemps, le petit train quitta la gare un peu plus tôt que d’habitude. Le ciel était bleu, la mer était calme et les mouettes volaient au-dessus des toits. Dans le premier wagon, une petite fille tenait un chat sur ses genoux. Le chat regardait par la fenêtre et ne disait rien. " +
+"« Où allons-nous ? » demanda la petite fille. " +
+"« Nous allons voir la montagne, répondit le conducteur. Là-haut, il y a un village où les gens attendent le courrier. Ils attendent aussi les pommes, et ils attendent surtout les enfants qui rient. » " +
+"Le petit train roula d’abord dans un champ de blé. Le vent faisait danser les épis, et les vaches regardaient passer le train sans bouger. Un vieux fermier leva son chapeau et cria : « Bonne route, petit train. » Le train siffla deux fois pour lui répondre. " +
+"Après le champ, la route entra dans un bois. Les arbres étaient hauts et la lumière tombait entre les feuilles. Dans le bois, le petit train croisa un renard. Le renard le regarda avec de grands yeux, puis il disparut derrière un arbre. Le chat sauta sur la vitre, mais le renard était déjà loin. " +
+"« Le renard a peur de nous, dit la petite fille. — Non, répondit le conducteur, le renard est seulement curieux. Il veut savoir où va le petit train. » " +
+"Quand le bois fut fini, la montagne apparut. Elle était grande, blanche au sommet et verte en bas. Le petit train se mit à monter. Il montait lentement, il toussait, il sifflait, et il disait dans sa tête : « Je crois que je peux, je crois que je peux. » " +
+"Au milieu de la montagne, il y avait un pont de pierre au-dessus d’une rivière. Le pont était très vieux. Le conducteur ralentit, car il ne voulait pas faire peur au vieux pont. Sous le pont, l’eau chantait et les poissons brillaient comme de petites pièces d’argent. " +
+"« J’aime la montagne, dit la petite fille. J’aime le bruit de l’eau, j’aime le vent et j’aime le chat qui dort sur mes genoux. » " +
+"Le petit train arriva enfin dans le village. Les gens étaient là, sur le quai, et ils attendaient depuis le matin. Le facteur prit les lettres, la boulangère prit les pommes, et les enfants du village coururent vers les enfants du train. Tout le monde riait. " +
+"Le chef du village, une vieille dame avec un grand châle bleu, s’approcha du conducteur. « Merci, dit-elle. Sans le petit train, nous serions seuls dans la montagne. Chaque jour, vous nous apportez des nouvelles du monde. » " +
+"« C’est le petit train qui fait tout, répondit le conducteur. Moi, je tiens seulement le volant. » " +
+"On donna au train un grand bol d’eau et un peu d’huile pour ses roues. On donna au conducteur une soupe chaude et du pain. On donna à la petite fille une pomme rouge, et on donna au chat un peu de lait. " +
+"Après le repas, la petite fille voulut voir le sommet. Elle prit le chat dans ses bras et elle monta par un petit chemin. Le chemin passait entre des rochers gris et des fleurs jaunes. Le vent soufflait de plus en plus fort, et le chat se cachait dans le manteau de la petite fille. " +
+"Au sommet, elle vit toute la région. Elle vit le village, elle vit le bois, elle vit le champ de blé et elle vit, très loin, la mer. Elle vit même la gare, toute petite, et le petit train qui fumait au bord de la voie. " +
+"« C’est grand, dit-elle. Le monde est très grand, et le petit train est très petit. Pourtant, il va partout. » " +
+"Le soir arriva doucement. Le soleil devint orange, puis rose, puis il disparut derrière la montagne. Le conducteur siffla trois fois : c’était l’heure de rentrer. La petite fille descendit en courant, le chat sur son épaule. " +
+"Le voyage du retour fut calme. Dans le premier wagon, la petite fille dormait avec le chat sur ses genoux. Le petit train roula dans le bois, il passa le pont de pierre, il traversa le champ de blé, et il vit de loin les lumières de la gare. " +
+"Le chef de gare attendait sur le quai, avec sa grande moustache et sa lampe jaune. « Alors, petit train, dit-il, comment était la montagne ? » " +
+"Le petit train ne répondit pas avec des mots. Il siffla deux fois, très doucement, et sa fumée monta vers les étoiles. Le chef de gare sourit, car il avait compris : le voyage s’était bien passé. " +
+"Cette nuit-là, le petit train dormit dans la grande gare, au bord de la mer. Il rêva de la montagne, du renard curieux, du vieux pont de pierre et du village où les gens attendent le courrier. " +
+"Le lendemain matin, le petit train se réveilla avec le soleil. Il toussa un peu, il siffla deux fois, et il partit vers la montagne. " +
+"Un autre jour, au début de l’été, le petit train partit encore avec des lettres, des paniers de pommes et des enfants qui riaient. Cette fois, il y avait dans le premier wagon un petit garçon avec un grand chapeau. Le petit garçon avait un chien, et le chien regardait par la fenêtre. " +
+"« Où allons-nous ? » demanda le petit garçon. " +
+"« Nous allons voir la montagne, répondit le conducteur. Là-haut, il y a un village où les gens attendent le courrier. » " +
+"Le petit train roula dans le champ de blé, puis il entra dans le bois. Dans le bois, il ne vit pas le renard, mais il vit un grand cerf. Le cerf le regarda longtemps, puis il partit sans un bruit. Le chien aboya, et le petit garçon rit très fort. " +
+"Au milieu de la montagne, sur le pont de pierre, le petit train s’arrêta. Le conducteur descendit pour regarder la rivière. L’eau était haute, car il avait plu pendant la nuit. Elle courait sur les pierres et elle faisait un grand bruit. " +
+"« Le vieux pont est solide, dit le conducteur. Il a vu passer mille trains et il en verra mille autres. » " +
+"Il remonta dans la locomotive et le petit train repartit. Il monta vers le village, lentement, en toussant un peu et en sifflant deux fois. Les gens l’attendaient sur le quai, comme chaque jour. " +
+"Le facteur prit les lettres, la boulangère prit les pommes, et les enfants du village coururent vers les enfants du train. Le petit garçon donna un morceau de pain à un enfant du village, et l’enfant du village lui donna une fleur jaune. " +
+"Ce jour-là, la vieille dame au châle bleu raconta une histoire. Elle raconta qu’autrefois, il n’y avait pas de train dans la montagne. Les gens marchaient pendant trois jours pour aller à la mer. Ils portaient leurs paniers sur le dos, et ils chantaient pour oublier la fatigue. " +
+"« Aujourd’hui, dit-elle, le petit train fait le chemin en une matinée. Mais je crois que les gens chantaient mieux autrefois. » " +
+"Tout le monde rit, et le petit train siffla pour dire qu’il n’était pas d’accord. " +
+"Quand le soleil devint orange, le conducteur siffla trois fois. Le petit garçon et le chien montèrent dans le premier wagon. Le petit train quitta le village, il passa le pont de pierre, il traversa le bois et le champ de blé, et il rentra dans la grande gare au bord de la mer. " +
+"Le chef de gare attendait sur le quai, avec sa grande moustache et sa lampe jaune. « Alors, petit train, dit-il, comment était la montagne ? » " +
+"Le petit train siffla deux fois, très doucement. Puis il s’endormit, et il rêva d’un autre voyage. " +
+"Les jours passèrent, puis les mois. Le petit train roula sous la pluie, sous la neige et sous le grand soleil. Il porta des lettres, des paniers de pommes, des fleurs jaunes et des enfants qui riaient. Chaque soir, le chef de gare lui disait : « Bon voyage, petit train. Reviens avant la nuit. » Et chaque matin, le petit train se réveillait avec le soleil. " +
+"Un jour d’automne, la route de la montagne fut couverte de feuilles rouges et jaunes. Le petit train glissait un peu sur les feuilles, mais il ne s’arrêta pas. Il savait que les gens du village l’attendaient. Il savait aussi que le facteur avait une lettre très importante pour une petite fille qui aimait les chats. " +
+"La lettre venait de la mer. Elle était écrite par un vieux marin qui avait un bateau bleu et un perroquet vert. Le marin écrivait : « Chère petite fille, je pense à toi quand je vois la montagne de loin. Viens me voir à la gare, et nous irons ensemble sur le bateau. » " +
+"La petite fille lut la lettre trois fois. Puis elle prit son chat dans ses bras, elle courut vers le quai et elle monta dans le premier wagon. Le conducteur siffla deux fois, et le petit train partit vers la mer. " +
+"Dans la grande gare, le vieux marin attendait avec son perroquet. Il y avait du soleil, il y avait du vent, et les mouettes volaient au-dessus des toits comme le premier jour. Le perroquet dit : « Bon voyage, bon voyage ! » et tout le monde éclata de rire. " +
+"Ce soir-là, le petit train dormit tranquillement dans la gare, au bord de la mer. Il savait que demain, avec le soleil, il partirait de nouveau vers la montagne. Il toussa un peu, il siffla deux fois, et il s’endormit.";

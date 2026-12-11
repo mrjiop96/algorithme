@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplifier une côte — l'algorithme de Douglas-Peucker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Simplifier une côte</h1>
+  <p class="sous-titre">Une côte très découpée, c'est des centaines de points : trop pour une petite carte. Garde seulement les points qui comptent. C'est l'algorithme de Douglas-Peucker.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">À toi</button>
+    <button id="btn-mode-algo" class="mode">L'algorithme</button>
+    <button id="btn-mode-zoom" class="mode">Le zoom</button>
+  </nav>
+
+  <section id="panneau-toi">
+    <label class="choix-niveau">Niveau
+      <select id="niveau">
+        <option value="12">Facile (12 points)</option>
+        <option value="8" selected>Moyen (8 points)</option>
+        <option value="6">Difficile (6 points)</option>
+      </select>
+    </label>
+    <p class="consigne" id="consigne-toi"></p>
+    <p class="stats" id="stats-toi"></p>
+  </section>
+
+  <section id="panneau-algo" hidden>
+    <div class="reglages">
+      <label><input type="radio" name="reglage" value="tol" checked> Par tolérance</label>
+      <label><input type="radio" name="reglage" value="n"> Même nombre de points que toi (<span id="n-ref">8</span>)</label>
+    </div>
+    <label id="ligne-tol" class="curseur">Tolérance : <strong id="val-tol">1,5 km</strong>
+      <input type="range" id="tol" min="0.2" max="8" step="0.1" value="1.5">
+    </label>
+    <div class="commandes">
+      <button id="btn-pas">Pas suivant</button>
+      <button id="btn-auto">Lecture auto</button>
+      <label>Vitesse
+        <select id="vitesse">
+          <option value="1800">Lente</option>
+          <option value="1100" selected>Normale</option>
+          <option value="400">Rapide</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section id="panneau-zoom" hidden>
+    <label class="curseur">Zoom de la carte : on voit <strong id="val-zoom"></strong> de large
+      <input type="range" id="zoom" min="0" max="100" step="1" value="50">
+    </label>
+    <p class="stats" id="stats-zoom"></p>
+  </section>
+
+  <svg id="carte" class="carte" viewBox="0 0 1000 420" role="img" aria-label="La côte, avec la mer en haut et la terre en bas"></svg>
+
+  <p id="message" class="message" aria-live="polite"></p>
+  <p id="bilan" class="bilan" aria-live="polite"></p>
+
+  <div class="actions">
+    <button id="btn-comparer" class="vert">Comparer avec l'algorithme</button>
+    <button id="btn-voir" class="vert" hidden>Voir comment il fait</button>
+    <button id="btn-recommencer">Recommencer</button>
+    <button id="btn-nouveau">Nouvelle côte</button>
+  </div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

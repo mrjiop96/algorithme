@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le classement de Cherchetout — l'algorithme PageRank</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le classement de Google</h1>
+  <p class="sous-titre">Tu cherches « recette de crêpes » sur Cherchetout, un moteur de recherche inventé. Dix millions de pages en parlent. Laquelle mettre en premier ? C'est l'idée du PageRank (Larry Page et Sergey Brin, 1998).</p>
+
+  <details class="idee" open>
+    <summary>L'idée en trois phrases</summary>
+    <p>Une page est importante si des pages importantes pointent vers elle. Imagine un petit marcheur qui clique au hasard sur un lien de la page où il se trouve. De temps en temps (15&nbsp;% des fois), il s'ennuie et saute sur une page au hasard. Les pages où il passe le plus souvent sont les plus importantes.</p>
+  </details>
+
+  <nav class="modes">
+    <button id="btn-mode-devine" class="mode actif">Devine le classement</button>
+    <button id="btn-mode-marcheur" class="mode">Le marcheur</button>
+    <button id="btn-mode-tricher" class="mode">Tricher</button>
+  </nav>
+
+  <section id="panneau-devine">
+    <p class="consigne">Les flèches sont des liens : « Mamie Crêpes → Grand Journal » veut dire que Mamie Crêpes met un lien vers Grand Journal. Clique les pages de la plus importante à la moins importante (1<sup>er</sup>, 2<sup>e</sup>, 3<sup>e</sup>…). Reclique une page pour la retirer.</p>
+    <div class="commandes">
+      <button id="btn-valider" class="vert" disabled>Valider mon classement</button>
+      <button id="btn-effacer">Effacer</button>
+    </div>
+  </section>
+
+  <section id="panneau-marcheur" hidden>
+    <p class="consigne">Lance le marcheur : chaque saut compte une visite. Pendant ce temps, la méthode « calcul » fait la même chose sans marcher.</p>
+    <div class="commandes">
+      <button id="btn-marche" class="vert">▶ Lancer le marcheur</button>
+      <label>Vitesse
+        <select id="vitesse">
+          <option value="1">Très lente (1 saut/s)</option>
+          <option value="4" selected>Lente (4 sauts/s)</option>
+          <option value="40">Rapide (40 sauts/s)</option>
+          <option value="400">Très rapide (400 sauts/s)</option>
+          <option value="4000">Éclair (4 000 sauts/s)</option>
+        </select>
+      </label>
+      <button id="btn-gros">+ 10 000 sauts d'un coup</button>
+      <button id="btn-zero-marche">Remettre à zéro</button>
+    </div>
+    <p class="compteur">Sauts du marcheur : <strong id="nb-sauts">0</strong></p>
+    <p id="msg-marcheur" class="petit" aria-live="polite"></p>
+
+    <div class="commandes calcul">
+      <button id="btn-etape">Une étape de calcul</button>
+      <button id="btn-calcul-auto">Lecture auto</button>
+      <button id="btn-zero-calcul">Remettre à zéro</button>
+    </div>
+    <p class="compteur">Calcul : étape <strong id="nb-etapes">0</strong> <span id="etat-calcul"></span></p>
+    <p class="petit">À chaque étape, chaque page partage son score entre les pages vers lesquelles elle a un lien. Chaque page reçoit aussi une petite part de départ (les 15&nbsp;% du saut au hasard). On recommence jusqu'à ce que plus rien ne bouge. Une page sans aucun lien sortant partage son score avec tout le monde.</p>
+  </section>
+
+  <section id="panneau-tricher" hidden>
+    <p class="consigne">Défi : fais monter « Le blog de Léo » à la 1<sup>re</sup> place. Ajoute des pages bidon qui pointent vers lui, ou demande un lien à une page importante.</p>
+    <div class="commandes">
+      <button id="btn-bidon">+ Une page bidon vers Léo</button>
+      <button id="btn-lien-gj">Un lien de Grand Journal vers Léo</button>
+      <button id="btn-zero-tricher">Remettre à zéro</button>
+    </div>
+    <div class="commandes">
+      <label>Lien de <select id="sel-de"></select></label>
+      <label>vers <select id="sel-vers"></select></label>
+      <button id="btn-lien">Ajouter ce lien</button>
+    </div>
+  </section>
+
+  <svg id="carte" class="carte" role="img" aria-label="Le petit web : des pages reliées par des flèches"></svg>
+
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <div id="resultat" class="resultat" hidden></div>
+
+  <section id="barres-zone" class="barres-zone" hidden>
+    <h2 id="titre-barres">Le score de chaque page</h2>
+    <p class="legende"><span class="pastille p-marche"></span> marcheur <span class="pastille p-calcul"></span> calcul</p>
+    <div id="barres" class="barres"></div>
+    <p id="bilan" class="bilan" aria-live="polite"></p>
+  </section>
+
+  <div id="bilan-tricher" class="resultat" hidden></div>
+
+  <aside class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <ul>
+      <li><strong>Moteurs de recherche.</strong> Le PageRank a servi à classer les pages du web. Aujourd'hui, ce n'est plus qu'un signal parmi des centaines d'autres, et les moteurs repèrent les faux liens.</li>
+      <li><strong>Réseaux sociaux.</strong> La même idée aide à proposer des « personnes que tu connais peut-être » : on regarde qui est relié à qui.</li>
+      <li><strong>Biologie.</strong> Les protéines aussi forment un réseau. Les plus « importantes » (celles vers lesquelles beaucoup de protéines importantes pointent) sont des cibles pour la recherche de médicaments.</li>
+    </ul>
+    <p class="suite">Chapitre suivant : et si la machine apprenait elle-même ce qui est important ?</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

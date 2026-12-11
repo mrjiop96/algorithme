@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le cadenas ouvert — le chiffrement à clé publique</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le cadenas ouvert</h1>
+  <p class="sous-titre">12 h : tu paies en ligne. César et Enigma ont un point faible : il faut d'abord se donner la clé en secret. En 1976 et 1977, on trouve comment s'en passer.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-probleme" class="mode actif">Le problème</button>
+    <button id="btn-mode-peinture" class="mode">Le mélange de couleurs</button>
+    <button id="btn-mode-calcul" class="mode">Le vrai calcul</button>
+  </nav>
+
+  <!-- ============ MODE 1 ============ -->
+  <section id="panneau-probleme">
+    <p class="consigne">Alice veut envoyer un message secret à Bob. Mais <strong>Ève</strong> espionne tout ce qui passe sur la route. Avec César, il faut d'abord envoyer la clé… et Ève la lit aussi. Choisis ce qui voyage sur la route.</p>
+    <svg id="p-scene" class="scene" viewBox="0 0 600 230" role="img" aria-label="Alice à gauche, Bob à droite, Ève cachée au bord de la route"></svg>
+    <p class="champ-centre">Envoyer sur la route :</p>
+    <div class="commandes" id="p-choix">
+      <button data-objet="message">Le message</button>
+      <button data-objet="cle">La clé de César</button>
+      <button data-objet="cadenas">Un cadenas ouvert (Bob → Alice)</button>
+      <button data-objet="boite">Une boîte fermée (Alice → Bob)</button>
+    </div>
+    <p id="p-verdict" class="message" aria-live="polite">Essaie les quatre envois. Un seul ordre est vraiment sûr.</p>
+    <ol class="etapes" id="p-etapes">
+      <li id="p-e1">Bob garde la seule clé du cadenas et envoie le cadenas <strong>ouvert</strong>.</li>
+      <li id="p-e2">Alice met son message dans une boîte et la ferme avec ce cadenas.</li>
+      <li id="p-e3">Ève voit passer la boîte fermée : elle ne peut rien en faire. Bob l'ouvre avec sa clé.</li>
+    </ol>
+    <aside class="encart">
+      <h2>L'idée géniale</h2>
+      <p>Un cadenas ouvert, <strong>n'importe qui</strong> peut le fermer. Mais seul celui qui a la clé peut l'ouvrir. Alors Bob peut donner ses cadenas à tout le monde, sans aucun secret à transmettre. On l'appelle la <strong>clé publique</strong>. Sa clé à lui reste <strong>privée</strong>.</p>
+    </aside>
+  </section>
+
+  <!-- ============ MODE 2 ============ -->
+  <section id="panneau-peinture" hidden>
+    <p class="consigne">Whitfield Diffie et Martin Hellman, en 1976, trouvent une autre astuce : se mettre d'accord sur un secret <em>devant tout le monde</em>. On l'explique avec de la peinture. Choisis ta couleur secrète (tu es Alice). Bob a déjà choisi la sienne.</p>
+    <p class="champ-centre">Ta couleur secrète</p>
+    <div class="palette" id="c-palette" role="group" aria-label="Couleurs secrètes possibles"></div>
+    <div class="peinture">
+      <div class="colonne" id="c-alice"><h3>Alice (toi)</h3></div>
+      <div class="colonne ceve" id="c-ceve"><h3>Ève (voit tout)</h3></div>
+      <div class="colonne" id="c-bob"><h3>Bob</h3></div>
+    </div>
+    <p id="c-message" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="c-suite" class="vert">Étape suivante</button>
+      <button id="c-reset">Recommencer</button>
+    </div>
+    <aside class="encart" id="c-vrai">
+      <h2>Avec de vrais nombres</h2>
+      <p id="c-nombres"></p>
+      <p>Mélanger, c'est un calcul facile dans un sens (une puissance, puis un reste de division) et presque impossible à défaire dans l'autre. Avec la peinture, un œil exercé pourrait deviner. Avec les nombres, non.</p>
+    </aside>
+  </section>
+
+  <!-- ============ MODE 3 ============ -->
+  <section id="panneau-calcul" hidden>
+    <p class="consigne">En 1977, Rivest, Shamir et Adleman inventent <strong>RSA</strong>. Le cadenas, ce sont <strong>deux nombres premiers multipliés</strong> (tu en as croisé dans le tamis d'Ératosthène, au chapitre 1). Multiplier, c'est facile. Retrouver les deux nombres de départ, c'est très dur.</p>
+
+    <h2 class="titre-bloc">Défi : redécoupe le nombre</h2>
+    <p class="consigne">L'ordi te donne un nombre. Trouve les deux nombres premiers dont il est le produit.</p>
+    <div class="niveaux" id="f-niveaux" role="group" aria-label="Niveau"></div>
+    <p class="gros-nombre" id="f-n">3 233</p>
+    <p class="compteur">Chrono : <strong id="f-chrono">0,0</strong> s <span id="f-record" class="petit-gris"></span></p>
+
+    <div class="calculette">
+      <p class="champ-centre">Calculette d'aide</p>
+      <div class="ligne-calc">
+        <span>Divise le nombre par</span>
+        <input id="f-div" type="number" min="2" step="1" inputmode="numeric" aria-label="Diviseur à tester">
+        <span id="f-div-res" class="res">…</span>
+      </div>
+      <p class="petit-gris" id="f-liste"></p>
+    </div>
+
+    <div class="ligne-calc reponse">
+      <input id="f-p" type="number" min="2" step="1" inputmode="numeric" aria-label="Premier nombre premier"> <span>×</span>
+      <input id="f-q" type="number" min="2" step="1" inputmode="numeric" aria-label="Deuxième nombre premier"> <span>=</span>
+      <span id="f-prod" class="res">?</span>
+    </div>
+    <div class="commandes">
+      <button id="f-verif" class="vert">C'est ma réponse</button>
+      <button id="f-suivant" hidden>Niveau suivant</button>
+    </div>
+    <p id="f-message" class="message" aria-live="polite"></p>
+
+    <aside class="encart">
+      <h2>Et avec 600 chiffres ?</h2>
+      <p>Une clé RSA moderne repose sur un nombre d'environ 600 chiffres. Imagine un ordinateur qui teste un milliard de diviseurs par seconde. Combien de temps pour tout essayer sur un nombre de <strong id="g-chiffres">20</strong> chiffres ?</p>
+      <input id="g-reglette" type="range" min="4" max="620" value="20" aria-label="Nombre de chiffres du nombre à redécouper">
+      <p class="message" id="g-res" aria-live="polite"></p>
+      <p class="petit-gris">Il existe des méthodes plus malignes que « tout essayer », mais aucune connue n'est assez rapide. Pour 600 chiffres, d'après les estimations actuelles, tous les ordinateurs du monde réunis y passeraient bien plus que des milliards d'années. Personne n'a prouvé qu'une méthode rapide n'existe pas, mais personne n'en connaît.</p>
+    </aside>
+
+    <h2 class="titre-bloc">Le cadenas en vrai : chiffrer, déchiffrer</h2>
+    <p class="consigne">Choisis deux nombres premiers. Voici la fabrication du cadenas et de la clé.</p>
+    <div class="commandes">
+      <label>Nombres premiers <select id="r-couple" aria-label="Couple de nombres premiers"></select></label>
+    </div>
+    <div class="calcul" id="r-cle" aria-live="polite"></div>
+
+    <p class="consigne">Ton message est un nombre <strong>m</strong> plus petit que n (par exemple une lettre en code ASCII : A = 65).</p>
+    <div class="ligne-calc">
+      <span>m =</span>
+      <input id="r-m" type="number" min="0" step="1" value="65" inputmode="numeric" aria-label="Le message m">
+      <button id="r-chiffrer" class="vert">Chiffrer avec la clé publique</button>
+    </div>
+    <div class="calcul" id="r-chiffre" aria-live="polite"></div>
+    <div class="commandes"><button id="r-dechiffrer" hidden>Déchiffrer avec la clé privée</button></div>
+    <div class="calcul" id="r-dechiffre" aria-live="polite"></div>
+
+    <aside class="encart">
+      <h2>Et le carrelage d'Euclide ?</h2>
+      <p>Pour trouver la clé privée <strong>d</strong>, il faut un nombre qui, multiplié par e, laisse 1 dans la division par φ(n). On le trouve avec l'algorithme d'Euclide (le carrelage du chapitre 1), parcouru à l'envers. Le même vieux procédé grec sert encore aujourd'hui.</p>
+    </aside>
+  </section>
+
+  <aside id="fin" class="encart">
+    <h2>Dans la vraie vie</h2>
+    <p><strong>Le petit cadenas du navigateur</strong> (https) : ton navigateur reçoit le cadenas du site, et s'en sert pour convenir d'une clé avec lui. Personne sur la route ne peut la lire.</p>
+    <p><strong>WhatsApp</strong> et les autres messageries : chacun a sa clé publique et sa clé privée, sur son téléphone. L'entreprise elle-même ne peut pas lire tes messages.</p>
+    <p><strong>La carte bancaire</strong> : à 12 h, quand tu paies en ligne, le numéro de ta carte voyage dans une « boîte fermée » que seule la bonne machine sait ouvrir.</p>
+    <p>En vrai, on mélange les deux : le cadenas sert à échanger une clé, puis une méthode rapide (dans l'esprit d'Enigma, mais bien plus solide) protège la conversation.</p>
+  </aside>
+</main>
+<script src="jeu.js"></script>
+</body>
+</html>

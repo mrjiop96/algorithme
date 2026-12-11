@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La faute de frappe — la distance d'édition</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La faute de frappe</h1>
+  <p class="sous-titre">8&nbsp;h&nbsp;01 : tu tapes « bonjoru » et ton téléphone propose « bonjour ». Comment sait-il que les deux mots se ressemblent ? Il compte les retouches. Vladimir Levenshtein a proposé cette mesure en 1965.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">Toi, tu retouches</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi calcule</button>
+    <button id="btn-mode-corr" class="mode">Le correcteur</button>
+  </nav>
+
+  <p class="recette"><strong>L'idée :</strong> la distance entre deux mots, c'est le plus petit nombre de retouches pour passer de l'un à l'autre. Une retouche = <strong>changer</strong> une lettre, <strong>ajouter</strong> une lettre ou <strong>enlever</strong> une lettre.</p>
+
+  <!-- MODE TOI -->
+  <section id="panneau-toi">
+    <p class="total" id="t-manche"></p>
+    <p class="consigne">Transforme le mot du haut en mot du bas, avec le moins de retouches possible.</p>
+    <p class="champ">Mot à obtenir</p>
+    <div id="t-cible" class="tuiles cible" aria-label="Mot à obtenir"></div>
+    <p class="champ">Ton mot</p>
+    <div id="t-mot" class="tuiles" aria-label="Ton mot"></div>
+    <p class="compteur">Retouches : <strong id="t-compte">0</strong></p>
+    <div id="t-actions" class="actions" hidden>
+      <p id="t-choix" class="message-petit"></p>
+      <div id="t-clavier" class="clavier"></div>
+      <button id="t-enlever" class="danger">Enlever cette lettre</button>
+    </div>
+    <p id="t-info" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="t-annuler">Annuler</button>
+      <button id="t-recommence">Recommencer la manche</button>
+      <button id="t-suivante" class="vert" hidden>Manche suivante</button>
+    </div>
+  </section>
+
+  <!-- MODE ORDI -->
+  <section id="panneau-ordi" hidden>
+    <div class="commandes">
+      <label class="champ-mot">De <input id="o-a" value="CHAT" maxlength="9" autocomplete="off"></label>
+      <label class="champ-mot">vers <input id="o-b" value="CHIEN" maxlength="9" autocomplete="off"></label>
+      <button id="o-go">Calculer</button>
+      <button id="o-autre">Autre exemple</button>
+    </div>
+    <details class="recette">
+      <summary>Comment lire ce tableau ?</summary>
+      <p>On ne devine pas tout d'un coup. On résout d'abord les petits bouts de mots, puis on s'en sert pour les plus grands.</p>
+      <p>Chaque case répond à : « combien de retouches pour passer des <em>premières lettres</em> du mot de gauche aux <em>premières lettres</em> du mot du haut ? » La première ligne et la première colonne sont faciles. Ensuite, chaque case regarde ses trois voisines déjà remplies : en haut, à gauche et en diagonale. Elle prend la plus petite et ajoute 1 si les lettres diffèrent.</p>
+    </details>
+    <div class="commandes">
+      <button id="o-pas">Pas suivant</button>
+      <button id="o-lecture" class="vert">Lecture</button>
+      <button id="o-recommence">Recommencer</button>
+    </div>
+    <div class="defile"><table id="o-table" class="tableau" aria-label="Tableau des distances"></table></div>
+    <p id="o-info" class="message" aria-live="polite"></p>
+    <div id="o-rejeu" hidden>
+      <p class="champ">On rejoue les retouches sur les lettres</p>
+      <div id="o-mot" class="tuiles"></div>
+      <div class="commandes">
+        <button id="o-rpas">Retouche suivante</button>
+        <button id="o-rlecture" class="vert">Lecture</button>
+        <button id="o-rrecommence">Depuis le début</button>
+      </div>
+      <p id="o-rinfo" class="message-petit" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- MODE CORRECTEUR -->
+  <section id="panneau-corr" hidden>
+    <p class="consigne">Tape un mot avec une faute, comme sur ton téléphone.</p>
+    <div class="telephone">
+      <div class="ecran">
+        <p class="barre-etat">8:01</p>
+        <p class="bulle">Salut ! Tu viens ce soir ?</p>
+        <div class="saisie"><input id="c-entree" placeholder="Écris ici…" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mot tapé"></div>
+        <div id="c-propositions" class="propositions" aria-live="polite"></div>
+        <div id="c-clavier" class="clavier clavier-tel"></div>
+      </div>
+    </div>
+    <label class="option"><input type="checkbox" id="c-doigt"> Fautes de doigt moins chères (lettres voisines sur le clavier)<br><small>Teste « bonsour » sans, puis avec l'option : « i » et « u » sont côte à côte, donc le choix change.</small></label>
+    <div class="commandes">
+      <button id="c-ex1">Essayer « bonjoru »</button>
+      <button id="c-ex2" hidden>Exemple clavier</button>
+      <button id="c-efface">Effacer</button>
+    </div>
+    <div id="c-detail" class="resultat"></div>
+  </section>
+
+  <aside id="fin" class="encart">
+    <h2>Dans la vraie vie</h2>
+    <ul>
+      <li><strong>Le correcteur du téléphone.</strong> Il compare ce que tu tapes aux mots de son dictionnaire et te propose les plus proches. Les vrais correcteurs tiennent aussi compte de la place des touches : un « i » tapé à la place d'un « o » est plus probable qu'un « z ».</li>
+      <li><strong>« Essayez avec cette orthographe » de Google.</strong> Quand tu te trompes dans une recherche, le moteur cherche des mots tout proches et te propose le plus courant.</li>
+      <li><strong>L'ADN.</strong> Les biologistes comparent des brins d'ADN (une suite de lettres A, C, G, T) avec le même tableau. Moins il y a de retouches entre deux brins, plus les deux êtres vivants sont proches parents.</li>
+    </ul>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

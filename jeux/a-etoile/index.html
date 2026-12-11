@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La course — l'encre contre A*</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La course : l'encre contre A*</h1>
+  <p class="sous-titre">Deux méthodes, le même terrain. L'encre se répand partout ; A* vise l'arrivée comme un GPS. Qui explorera le moins de cases ?</p>
+
+  <div class="reglages haut">
+    <label>Terrain
+      <select id="terrain">
+        <option value="ville" selected>Ville</option>
+        <option value="labyrinthe">Labyrinthe</option>
+        <option value="piege">Piège</option>
+      </select>
+    </label>
+    <label>Taille
+      <select id="niveau">
+        <option value="facile">Facile (21×15)</option>
+        <option value="moyen" selected>Moyen (31×21)</option>
+        <option value="difficile">Difficile (41×29)</option>
+      </select>
+    </label>
+    <label>Vitesse
+      <select id="vitesse">
+        <option value="110">Lente</option>
+        <option value="35" selected>Normale</option>
+        <option value="6">Rapide</option>
+      </select>
+    </label>
+  </div>
+
+  <p id="message" class="message" aria-live="polite">Appuie sur « Partez ! »</p>
+
+  <div class="duel" id="duel">
+    <section class="panneau" id="pan-encre">
+      <h2>L'encre <small>(parcours en largeur)</small></h2>
+      <p class="compteur">Cases explorées : <strong id="nb-encre">0</strong></p>
+      <div class="grille" id="grille-encre" role="img" aria-label="Terrain parcouru par l'encre"></div>
+    </section>
+    <section class="panneau" id="pan-astar">
+      <h2>A* <small>(vise l'arrivée)</small></h2>
+      <p class="compteur">Cases explorées : <strong id="nb-astar">0</strong></p>
+      <div class="grille" id="grille-astar" role="img" aria-label="Terrain parcouru par A*"></div>
+    </section>
+  </div>
+
+  <p id="bilan" class="bilan" aria-live="polite"></p>
+
+  <div class="actions">
+    <button id="btn-partez" class="vert">Partez !</button>
+    <button id="btn-pause" disabled>Pause</button>
+    <button id="btn-rejouer">Rejouer la course</button>
+    <button id="btn-nouveau">Nouveau terrain</button>
+  </div>
+
+  <div class="reglages">
+    <label><input type="checkbox" id="case-murs"> Pose les murs</label>
+  </div>
+  <div id="outils" class="outils" hidden>
+    <p class="defi"><strong>Défi :</strong> arriveras-tu à faire explorer plus de cases à A* qu'à l'encre ?</p>
+    <div class="choix-outil" role="radiogroup" aria-label="Outil">
+      <label><input type="radio" name="outil" value="mur" checked> Dessiner des murs</label>
+      <label><input type="radio" name="outil" value="gomme"> Effacer</label>
+    </div>
+    <p class="aide">Clique-glisse sur une grille pour dessiner ou effacer (les deux grilles restent identiques). Tu peux aussi attraper <b>D</b> ou <b>A</b> et les déplacer.</p>
+  </div>
+
+  <div class="legende">
+    <p><strong>Dans chaque case d'A*</strong>, on lit sa note <b>f = g + h</b> : A* explore toujours la case à la plus petite note.</p>
+    <p><b>g</b> = les pas déjà faits depuis D. <b>h</b> = la distance à vol d'oiseau qui reste jusqu'à A (on compte les cases en ligne, sans tenir compte des murs). Passe la souris sur une case d'A* pour voir son g, son h et son f.</p>
+  </div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

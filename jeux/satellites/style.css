@@ -1,0 +1,58 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--encre);
+}
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px 0 20px; opacity: .75; }
+.consigne { margin: 8px 0; min-height: 2.6em; }
+
+button {
+  font: inherit; cursor: pointer; border: 2px solid var(--encre);
+  background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px;
+}
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.choix-niveau { font-weight: 600; }
+.choix-niveau select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--encre); background: #fff; margin-left: 6px; max-width: 100%; }
+
+.carte {
+  display: block; width: 100%; height: auto; max-width: 900px; margin: 8px auto 10px;
+  background: #e4e1d8; border: 2px solid var(--encre); border-radius: 10px; touch-action: manipulation;
+}
+.carte.pose { cursor: crosshair; }
+.sat { cursor: pointer; }
+.sat.utilise { cursor: default; }
+.sat:hover .sat-pastille { stroke: var(--accent); }
+
+.actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0 12px; }
+.actions button.utilise { border-color: var(--vert); color: var(--vert); }
+.explication { min-height: 3em; font-size: 1.1rem; margin: 6px 0 12px; }
+.explication.bravo { color: var(--vert); font-weight: 600; }
+.horloge { max-width: 520px; margin: 0 auto 12px; padding: 10px 14px; background: #fff; border: 2px solid var(--gris); border-radius: 10px; }
+.horloge[hidden] { display: none; }
+.horloge label { font-weight: 600; display: block; margin-bottom: 6px; }
+.horloge input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
+.horloge input[disabled] { opacity: .4; }
+.val-horloge { font-variant-numeric: tabular-nums; }
+.resultat { min-height: 3em; font-size: 1.15rem; font-weight: 600; margin: 6px 0; }
+.resultat.bravo { color: var(--vert); }
+.regle { font-size: .9rem; opacity: .7; max-width: 640px; margin: 10px auto 0; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  main { padding: 16px 8px 40px; }
+  .actions button { padding: 10px 12px; }
+}

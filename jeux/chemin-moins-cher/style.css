@@ -1,0 +1,91 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--encre);
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px 0 20px; opacity: .75; }
+
+.modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+button {
+  font: inherit; cursor: pointer; border: 2px solid var(--encre);
+  background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px;
+}
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.mode.actif { background: var(--encre); color: #fff; }
+.vert { border-color: var(--vert); color: var(--vert); }
+.vert:hover { background: var(--vert); color: #fff; }
+[hidden] { display: none !important; }
+
+.choix-niveau { font-weight: 600; }
+.choix-niveau select, .commandes select {
+  font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--encre); background: #fff; margin-left: 6px;
+}
+.consigne { margin: 10px 0 4px; }
+.total { font-size: 1.2rem; font-weight: 600; margin: 4px 0; }
+.commandes { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.compteur { margin: 4px 0; }
+
+.carte { display: block; width: 100%; height: auto; max-width: 760px; margin: 8px auto; touch-action: manipulation; }
+.carte .routes line { stroke: #cfc8bc; stroke-width: 5; stroke-linecap: round; transition: stroke .2s; }
+.carte .routes line.retenue { stroke: #8a97a3; stroke-width: 6; }
+.carte .routes line.prise, .carte .routes line.chemin { stroke: var(--accent); stroke-width: 8; }
+.carte .routes line.examine { stroke: var(--accent); stroke-width: 7; stroke-dasharray: 10 8; animation: clignote .7s linear infinite; }
+@keyframes clignote { 50% { opacity: .35; } }
+.carte .durees rect { fill: var(--fond); stroke: #cfc8bc; stroke-width: 1.5; }
+.carte .durees text { font-weight: 700; font-size: 20px; fill: var(--encre); text-anchor: middle; dominant-baseline: central; }
+.carte .durees g.prise rect, .carte .durees g.chemin rect { fill: var(--accent); stroke: var(--accent); }
+.carte .durees g.prise text, .carte .durees g.chemin text { fill: #fff; }
+.carte .durees g.examine rect { stroke: var(--accent); stroke-width: 3; }
+
+.carte .ville circle.rond { fill: #fff; stroke: var(--encre); stroke-width: 4; }
+.carte .ville.depart circle.rond { fill: var(--encre); }
+.carte .ville.arrivee circle.rond { fill: var(--vert); stroke: var(--vert); }
+.carte .ville text { font-weight: 700; font-size: 22px; text-anchor: middle; dominant-baseline: central; fill: var(--encre); pointer-events: none; }
+.carte .ville.depart text.nom, .carte .ville.arrivee text.nom { fill: #fff; }
+.carte .ville text.nom { font-size: 21px; }
+.carte .ville text.cout { font-size: 19px; fill: var(--accent); }
+.carte .ville.depart text.cout, .carte .ville.arrivee text.cout, .carte .ville.valide text.cout { fill: #ffe2d0; }
+.carte .ville text.ancien {
+  font-size: 19px; fill: #6b7680; text-decoration: line-through;
+  paint-order: stroke; stroke: var(--fond); stroke-width: 5px; stroke-linejoin: round;
+}
+.carte[data-mode="toi"] .ville text.nom { transform: translateY(8px); }
+.carte .ville .badge { display: none; }
+.carte .ville.valide .badge { display: inline; }
+.carte .ville .badge circle { fill: var(--vert); stroke: #fff; stroke-width: 2; }
+.carte .ville .badge text { fill: #fff; font-size: 15px; }
+.carte .ville.valide:not(.depart):not(.arrivee) circle.rond { fill: #3d6d94; stroke: #3d6d94; }
+.carte .ville.valide:not(.depart):not(.arrivee) text.nom { fill: #fff; }
+.carte .ville.courant circle.rond { stroke: var(--accent); stroke-width: 7; }
+.carte .ville.chemin circle.rond { stroke: var(--accent); stroke-width: 7; }
+.carte .ville.visite circle.rond { stroke: var(--accent); stroke-width: 6; }
+.carte .ville.possible { cursor: pointer; }
+.carte .ville.possible circle.rond { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 6 5; }
+.carte .ville.possible:hover circle.rond { fill: #fde3d4; }
+.carte[data-mode="toi"] .ville .cout, .carte[data-mode="toi"] .ville .ancien, .carte[data-mode="toi"] .ville .badge { display: none; }
+.carte[data-mode="ordi"] .ville.possible { cursor: default; }
+
+.message { min-height: 3.4em; font-size: 1.15rem; font-weight: 600; margin: 8px 0 4px; }
+.message.bravo { color: var(--vert); }
+.bilan { min-height: 1.6em; font-size: 1.15rem; font-weight: 600; margin: 4px 0 10px; }
+.bilan.bravo { color: var(--vert); }
+.actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  main { padding: 16px 8px 40px; }
+}

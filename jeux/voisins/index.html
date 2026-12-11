@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui se ressemble s'assemble — les plus proches voisins</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Qui se ressemble s'assemble</h1>
+  <p class="sous-titre">Jusqu'ici, on écrivait la recette à la machine. Maintenant, on lui montre des exemples et elle décide seule. Pour reconnaître un objet inconnu, elle regarde les exemples qui lui ressemblent le plus et les fait voter. C'est l'idée des « k plus proches voisins » (Evelyn Fix et Joseph Hodges, 1951).</p>
+
+  <details class="idee" open>
+    <summary>L'idée en trois phrases</summary>
+    <p>On connaît déjà beaucoup d'objets avec leur étiquette (pomme, poire, chiffre 3…). Pour un nouvel objet, on cherche les <strong>k</strong> exemples les plus proches de lui. Chacun vote pour son étiquette, et la majorité l'emporte.</p>
+  </details>
+
+  <nav class="modes">
+    <button id="btn-mode-fruit" class="mode actif">Pomme ou poire&nbsp;?</button>
+    <button id="btn-mode-carte" class="mode">La carte des frontières</button>
+    <button id="btn-mode-chiffre" class="mode">Devine le chiffre</button>
+  </nav>
+
+  <section id="zone-graphe">
+    <div class="commandes">
+      <span class="etiq">Nombre de voisins (k)&nbsp;:</span>
+      <span id="choix-k" class="groupe"></span>
+    </div>
+
+    <section id="panneau-fruit">
+      <p class="consigne">Chaque fruit est placé selon sa <strong>rondeur</strong> et sa <strong>couleur</strong>. Un fruit mystère « ? » arrive. Fais ton pari, puis regarde l'ordinateur chercher ses voisins. Tu peux ensuite faire glisser le fruit mystère.</p>
+      <div class="commandes" id="paris">
+        <button id="btn-pomme" class="pari">Je parie : pomme</button>
+        <button id="btn-poire" class="pari">Je parie : poire</button>
+      </div>
+      <div class="commandes">
+        <button id="btn-suivant" hidden>Fruit mystère suivant</button>
+      </div>
+    </section>
+
+    <section id="panneau-carte" hidden>
+      <p class="consigne">Le fond montre ce que l'ordinateur répondrait si un fruit apparaissait à cet endroit. Clique sur le graphique pour ajouter un exemple, et vois la frontière bouger.</p>
+      <div class="commandes">
+        <span class="etiq">Ajouter&nbsp;:</span>
+        <span class="groupe">
+          <button id="btn-ajout-pomme" class="actif-ajout">Pomme</button>
+          <button id="btn-ajout-poire">Poire</button>
+        </span>
+        <button id="btn-retirer">Retirer mes ajouts</button>
+      </div>
+      <p class="petit">Astuce : maj + clic ajoute l'autre fruit.</p>
+    </section>
+
+    <svg id="graphe" class="graphe" viewBox="0 0 470 470" role="img" aria-label="Graphique des fruits selon leur rondeur et leur couleur"></svg>
+
+    <p id="message" class="message" aria-live="polite"></p>
+    <div id="vote" class="vote" hidden></div>
+  </section>
+
+  <section id="panneau-chiffre" hidden>
+    <p class="consigne">Dessine un chiffre de 0 à 9 sur la grille (clique ou glisse). L'ordinateur le compare à ses 50 exemples dessinés d'avance et cherche les 3 plus proches.</p>
+    <div class="zone-chiffre">
+      <svg id="grille" class="grille" viewBox="0 0 240 240" role="img" aria-label="Grille de dessin 8 par 8"></svg>
+      <div class="cote">
+        <div class="commandes">
+          <button id="btn-effacer">Effacer</button>
+        </div>
+        <p id="reponse" class="message" aria-live="polite">Dessine un chiffre pour commencer.</p>
+        <div id="trois" class="trois"></div>
+      </div>
+    </div>
+    <p class="petit honnete">Attention, l'ordinateur se trompe parfois. C'est normal&nbsp;: il n'a que quelques exemples et ne connaît pas ta façon d'écrire. Plus il en a, mieux il devine.</p>
+    <div id="correction" hidden>
+      <p class="consigne">Il s'est trompé&nbsp;? Dis-lui ce que c'était&nbsp;:</p>
+      <div id="boutons-chiffres" class="commandes"></div>
+    </div>
+    <p id="msg-appris" class="petit" aria-live="polite"></p>
+    <div class="commandes"><button id="btn-oublier" hidden>Oublier mes dessins</button></div>
+  </section>
+
+  <aside class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <ul>
+      <li><strong>Recommandations.</strong> « Les clients qui ont aimé ce film ont aussi aimé… » : on cherche les personnes qui te ressemblent le plus, et on te propose ce qu'elles ont aimé.</li>
+      <li><strong>Chiffres écrits à la main.</strong> Sur les chèques et les enveloppes, des machines lisent les chiffres et les codes postaux en les comparant à des milliers d'exemples.</li>
+      <li><strong>Diagnostic.</strong> Pour aider un médecin, on compare les mesures d'un patient à celles de patients déjà soignés qui lui ressemblent.</li>
+    </ul>
+    <p class="suite">Ici, la machine se souvient de tous les exemples. Le neurone, lui, va résumer ce qu'il a appris.</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

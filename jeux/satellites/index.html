@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où est le téléphone ? — la trilatération du GPS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Où est le téléphone ?</h1>
+  <p class="sous-titre">Comment un GPS trouve ta position : la trilatération. En vrai, c'est en 3D avec des sphères ; ici, on joue à plat avec des cercles.</p>
+
+  <label class="choix-niveau">Niveau
+    <select id="niveau">
+      <option value="1">1 — Les cercles</option>
+      <option value="2">2 — L'horloge du téléphone se trompe</option>
+    </select>
+  </label>
+  <p id="consigne" class="consigne"></p>
+
+  <svg id="carte" class="carte" viewBox="-100 -100 1200 900" role="img" aria-label="Carte vue de dessus, 100 km sur 70 km"></svg>
+
+  <div id="boutons-sat" class="actions"></div>
+
+  <p id="explication" class="explication" aria-live="polite"></p>
+
+  <div id="bloc-horloge" class="horloge" hidden>
+    <label for="curseur">Corriger l'horloge</label>
+    <input type="range" id="curseur" min="0" max="80" step="1" value="0">
+    <div id="val-horloge" class="val-horloge"></div>
+  </div>
+
+  <p id="resultat" class="resultat" aria-live="polite"></p>
+
+  <div class="actions">
+    <button id="btn-nouveau">Nouveau téléphone</button>
+  </div>
+  <p class="regle">Score sur 100 : jusqu'à 70 points pour la précision (0 km d'erreur = 70, 10 km ou plus = 0), plus un bonus d'économie : 30 points avec 1 satellite, 20 avec 2, 10 avec 3. Au niveau 2, les 4 satellites sont obligatoires : la précision compte pour 100.</p>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

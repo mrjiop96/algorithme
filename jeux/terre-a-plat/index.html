@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Terre à plat — la projection de Mercator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La Terre à plat</h1>
+  <p class="sous-titre">Pour mettre la Terre ronde sur une carte plate, il faut l'étirer. La projection de Mercator étire de plus en plus vers les pôles : voyons de combien.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-glisse" class="mode actif">Glisse un pays</button>
+    <button id="btn-mode-quiz" class="mode">Quiz</button>
+    <button id="btn-mode-tissot" class="mode">Cercles de Tissot</button>
+  </nav>
+
+  <section id="panneau-glisse">
+    <p class="consigne">Attrape un pays orange et fais-le glisser sur la carte : regarde sa taille changer.</p>
+    <p id="mesure" class="mesure" aria-live="polite"></p>
+    <button id="btn-remettre">Remettre à sa place</button>
+  </section>
+
+  <section id="panneau-quiz" hidden>
+    <p class="compteur">Question <strong id="q-num">1</strong> sur <span id="q-total">10</span> — Score : <strong id="q-score">0</strong></p>
+    <p class="consigne" id="q-texte">Lequel est le plus grand en vrai ?</p>
+    <div class="commandes" id="q-choix"></div>
+  </section>
+
+  <section id="panneau-tissot" hidden>
+    <p class="consigne">Ces cercles ont tous exactement la même taille sur la vraie Terre (même rayon, environ 780 km). Sur la carte, ils grossissent vers les pôles.</p>
+  </section>
+
+  <svg id="carte" class="carte" viewBox="-320 -250 640 500" role="img" aria-label="Carte du monde en projection de Mercator"></svg>
+
+  <section id="reponse" hidden>
+    <svg id="compare" class="carte compare" viewBox="0 0 640 250" role="img" aria-label="Les deux pays à la même échelle"></svg>
+    <p id="explication" class="message" aria-live="polite"></p>
+    <button id="btn-suite" class="vert">Question suivante</button>
+  </section>
+  <p id="bilan" class="bilan" aria-live="polite"></p>
+  <div class="actions" id="actions-quiz" hidden><button id="btn-rejouer">Rejouer le quiz</button></div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

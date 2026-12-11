@@ -1,0 +1,62 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--fond); color: var(--encre); }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px auto 20px; opacity: .75; max-width: 600px; }
+.modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border: 2px solid var(--encre); background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px; }
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.mode.actif { background: var(--encre); color: #fff; }
+.vert { border-color: var(--vert); color: var(--vert); }
+.vert:hover { background: var(--vert); color: #fff; }
+[hidden] { display: none !important; }
+
+.consigne { margin: 10px auto 8px; max-width: 640px; }
+.recette { text-align: left; background: #fff; border: 2px solid var(--gris); border-radius: 10px; padding: 8px 16px; margin: 8px auto; max-width: 640px; }
+.recette ol { margin: 4px 0; padding-left: 22px; }
+.recette li { margin: 2px 0; }
+.encart { text-align: left; background: #fff4e8; border: 2px solid var(--accent); border-radius: 10px; padding: 10px 16px; margin: 10px auto; max-width: 640px; }
+.encart p { margin: 4px 0; }
+.encart.ok { background: #e9f5ee; border-color: var(--vert); }
+.total { font-size: 1.2rem; font-weight: 600; margin: 6px 0; }
+.compteur { margin: 8px 0 0; }
+.commandes { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.commandes input[type="range"] { width: 280px; max-width: 70vw; vertical-align: middle; margin-left: 8px; accent-color: var(--accent); }
+.commandes input[type="text"] { font: inherit; padding: 6px 8px; border: 2px solid var(--encre); border-radius: 8px; width: 90px; text-align: center; }
+.message { min-height: 3.4em; font-size: 1.1rem; font-weight: 600; margin: 8px 0 4px; }
+.message.bravo { color: var(--vert); }
+.message.rate { color: #b3402a; }
+.mesure { min-height: 1.6em; font-weight: 600; margin: 6px 0; }
+.bilan { min-height: 1.6em; font-size: 1.15rem; font-weight: 600; margin: 4px 0 10px; }
+.bilan.bravo { color: var(--vert); }
+.actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+
+.dessin { display: block; width: 100%; height: auto; max-width: 640px; margin: 10px auto; border-radius: 10px; background: #fff; border: 2px solid var(--gris); touch-action: manipulation; }
+.dessin.petit { max-width: 320px; }
+#sable { background: #ecdcb0; }
+.dessin text { font-family: "Segoe UI", system-ui, sans-serif; }
+
+.doublement { margin: 10px auto; border-collapse: collapse; min-width: 300px; }
+.doublement th, .doublement td { border: 2px solid var(--gris); padding: 6px 18px; font-size: 1.15rem; background: #fff; }
+.doublement th { background: var(--fond); font-size: .95rem; }
+.doublement tr.coche td { background: #fde3d4; border-color: var(--accent); font-weight: 700; }
+.doublement tr.juste td { background: #d8eee0; border-color: var(--vert); }
+.doublement button { padding: 2px 12px; min-width: 44px; }
+.doublement tr.coche button { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  main { padding: 16px 8px 40px; }
+  .doublement th, .doublement td { padding: 6px 10px; }
+  .modes button { padding: 8px 10px; font-size: .9rem; }
+}

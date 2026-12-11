@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le message de César — chiffrer et casser un code</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le message de César</h1>
+  <p class="sous-titre">Jules César cachait ses lettres en décalant l'alphabet. Neuf siècles plus tard, à Bagdad, al-Kindi trouve comment les lire quand même.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-coder" class="mode actif">Coder</button>
+    <button id="btn-mode-casser" class="mode">Casser</button>
+  </nav>
+
+  <section id="panneau-coder">
+    <p class="consigne">Tourne la roue (glisse dessus ou utilise les flèches) : chaque lettre du cercle extérieur devient la lettre du cercle intérieur.</p>
+    <svg id="roue" class="roue" viewBox="0 0 300 300" role="img" aria-label="Roue de César"></svg>
+    <div class="commandes">
+      <button id="btn-gauche" aria-label="Tourner à gauche">◀</button>
+      <span class="decalage">Décalage : <strong id="c-decalage">3</strong></span>
+      <button id="btn-droite" aria-label="Tourner à droite">▶</button>
+      <button id="btn-cesar">Décalage de César (3)</button>
+    </div>
+    <p id="c-lien" class="mesure"></p>
+    <div class="commandes">
+      <button id="btn-sens" class="mode actif">Chiffrer</button>
+      <button id="btn-sens2" class="mode">Déchiffrer</button>
+    </div>
+    <label class="champ" for="c-entree" id="c-etiquette">Ton message clair</label>
+    <textarea id="c-entree" rows="3" maxlength="300">VENI VIDI VICI</textarea>
+    <p class="champ" id="c-etiquette-sortie">Message chiffré</p>
+    <p id="c-sortie" class="texte sortie" aria-live="polite"></p>
+  </section>
+
+  <section id="panneau-casser" hidden>
+    <nav class="modes niveaux">
+      <button id="btn-n1" class="mode actif">1. Essayer les 25 clés</button>
+      <button id="btn-n2" class="mode">2. Compter les lettres</button>
+      <button id="btn-n3" class="mode">3. Lettres mélangées</button>
+    </nav>
+    <p id="k-consigne" class="consigne"></p>
+
+    <div id="k-recu" class="recu">
+      <p class="champ">Message reçu</p>
+      <p id="k-chiffre" class="texte"></p>
+    </div>
+
+    <div id="k-decalage-bloc" class="commandes">
+      <button id="k-gauche" aria-label="Décalage moins un">◀</button>
+      <input id="k-curseur" type="range" min="0" max="25" value="0" aria-label="Décalage essayé">
+      <button id="k-droite" aria-label="Décalage plus un">▶</button>
+      <span class="decalage">Décalage : <strong id="k-valeur">0</strong></span>
+    </div>
+
+    <figure id="k-histo-bloc" hidden>
+      <svg id="k-histo" class="histo" viewBox="0 0 520 300" role="img" aria-label="Fréquences des lettres : français en haut, message chiffré en bas"></svg>
+    </figure>
+
+    <div id="k-clair-bloc">
+      <p class="champ" id="k-clair-etiquette">Avec ce décalage, on lit :</p>
+      <p id="k-clair" class="texte sortie"></p>
+    </div>
+
+    <div id="k-sub" hidden>
+      <div id="k-sub-histo" class="sub-histo" role="group" aria-label="Lettres du message chiffré, de la plus fréquente à la moins fréquente"></div>
+      <p class="mesure" id="k-sub-info"></p>
+      <div id="k-clavier" class="clavier" role="group" aria-label="Lettres claires"></div>
+      <div id="k-sub-texte" class="sub-texte"></div>
+    </div>
+
+    <p id="k-message" class="message" aria-live="polite"></p>
+    <div class="commandes">
+      <button id="k-valider" class="vert">C'est du français !</button>
+      <button id="k-indice">Indice</button>
+      <button id="k-autre">Autre message</button>
+    </div>
+  </section>
+
+  <aside id="fin" class="encart">
+    <h2>Pourquoi César tombe</h2>
+    <p>Ce qui a fait tomber César, c'est que le message garde la forme de la langue : un E reste toujours le même signe, et il revient plus souvent que les autres. Il suffit de compter.</p>
+    <p>Au chapitre 2, la machine Enigma change de code à chaque lettre pour effacer cette forme…</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

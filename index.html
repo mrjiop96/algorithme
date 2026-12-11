@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes en jeux</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+<div id="fond" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1><img class="affiche" src="images/affiche.jpg" alt="Algorithmes en jeux"></h1>
+    <p class="sous-titre">Des premières recettes jusqu'à l'intelligence artificielle</p>
+    <p>Un algorithme, c'est une <strong>recette</strong> : une suite d'étapes simples qu'on suit sans réfléchir et qui marche à tous les coups. Chaque fiche explique une recette, puis on y joue.</p>
+  </header>
+
+  <nav class="frise">
+    <a href="#ch1" class="c1"><img src="images/frise/ch1.webp" alt=""><b>1</b>Les premières recettes<small>Avant les ordinateurs</small></a>
+    <a href="#ch2" class="c2"><img src="images/frise/ch2.webp" alt=""><b>2</b>Les machines à calculer<small>1930 – 1955</small></a>
+    <a href="#ch3" class="c3"><img src="images/frise/ch3.webp" alt=""><b>3</b>Trouver son chemin<small>1956 – 1968</small></a>
+    <a href="#ch4" class="c4"><img src="images/frise/ch4.webp" alt=""><b>4</b>La Terre vue d'en haut<small>1569 – 1995</small></a>
+    <a href="#ch5" class="c5"><img src="images/frise/ch5.webp" alt=""><b>5</b>Une journée avec ton téléphone<small>Aujourd'hui, dans ta poche</small></a>
+    <a href="#ch6" class="c6"><img src="images/frise/ch6.webp" alt=""><b>6</b>Les machines qui apprennent<small>Jusqu'à l'IA</small></a>
+  </nav>
+
+  <section class="chapitre c1" id="ch1">
+    <img class="medaillon" src="images/frise/ch1.webp" alt="">
+    <p class="ch-num">Chapitre 1 · Avant les ordinateurs</p>
+    <h2 class="ch-titre">Les premières recettes</h2>
+    <p class="ch-intro">Bien avant les machines, des savants avaient trouvé des recettes qui marchent à tous les coups. Le mot « algorithme » vient du nom d'un mathématicien de Bagdad, <strong>al-Khwârizmî</strong>, vers l'an 820.</p>
+  </section>
+
+  <article class="fiche c1">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/pyramide.webp" alt="" loading="lazy">
+      <span class="numero">1</span>
+      <div>
+        <h2>Bâtir la pyramide</h2>
+        <p class="nom-savant">le seked et la multiplication égyptienne (papyrus Rhind)</p>
+      </div>
+      <span class="date">vers −2600</span>
+    </div>
+    <p class="idee">Des milliers de blocs, des centaines d'ouvriers, et pourtant les 4 faces se rejoignent <strong>pile au sommet</strong>. Le secret : une seule consigne de pente, le <strong>seked</strong>, que tout le chantier applique.</p>
+    <h3>La recette du scribe</h3>
+    <ol>
+      <li>Prendre la moitié de la base.</li>
+      <li>La diviser par la hauteur.</li>
+      <li>Multiplier par 7 (une coudée = 7 palmes) : c'est le seked, le nombre de palmes dont on recule à chaque coudée qu'on monte.</li>
+      <li>Chaque équipe pose ses blocs en reculant de ce seked : les 4 faces se rejoignent toutes seules en haut.</li>
+    </ol>
+    <p class="chiffre">Khéops : base 440 coudées, hauteur 280. 220 ÷ 280 × 7 = <strong>5 palmes et demie</strong>. Et pour payer les ouvriers, on multiplie en doublant : 13 × 24 = 24 + 96 + 192 (1 + 4 + 8 = 13). C'est déjà du binaire.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> la pente d'un toit ou d'une rampe se donne encore en « tant pour cent », exactement comme le seked. Et les ordinateurs multiplient toujours en doublant.</p>
+    <a class="jouer" href="jeux/pyramide/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c1">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/carrelage.webp" alt="" loading="lazy">
+      <span class="numero">2</span>
+      <div>
+        <h2>Le carrelage parfait</h2>
+        <p class="nom-savant">l'algorithme d'Euclide (le PGCD)</p>
+      </div>
+      <span class="date">vers −300</span>
+    </div>
+    <p class="idee">Quel est le plus grand carreau carré qui pave une pièce <strong>sans rien couper</strong> ? Euclide découpe le rectangle en carrés, encore et encore, jusqu'à tomber juste.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Dans le rectangle, découper le plus grand carré possible.</li>
+      <li>Recommencer avec le morceau qui reste.</li>
+      <li>Quand le morceau qui reste est lui-même un carré : c'est le carreau parfait.</li>
+    </ol>
+    <p class="chiffre">Pièce de 21 × 15 : 21 − 15 = 6, puis 15 − 6 = 9, 9 − 6 = 3, 6 − 3 = 3. Carreau de <strong>3</strong>, et il en faut 7 × 5 = 35.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> simplifier une fraction (21/15 = 7/5), régler des engrenages, et c'est une pièce du chiffrement des cartes bancaires.</p>
+    <a class="jouer" href="jeux/carrelage/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c1">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/tamis.webp" alt="" loading="lazy">
+      <span class="numero">3</span>
+      <div>
+        <h2>Le tamis à nombres</h2>
+        <p class="nom-savant">le crible d'Ératosthène</p>
+      </div>
+      <span class="date">vers −240</span>
+    </div>
+    <p class="idee">Un nombre <strong>premier</strong> ne se divise que par 1 et par lui-même. Pour les trouver tous, pas besoin de tester chaque nombre : on les passe au tamis.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Écrire les nombres de 2 à 100.</li>
+      <li>Prendre le plus petit nombre pas encore barré : il est premier.</li>
+      <li>Barrer tous ses multiples.</li>
+      <li>Recommencer. Dès que le nombre choisi multiplié par lui-même dépasse 100, s'arrêter : tout ce qui reste est premier.</li>
+    </ol>
+    <p class="chiffre">On tamise avec 2, 3, 5 et 7, et c'est tout (11 × 11 = 121, trop grand). Il reste <strong>25 nombres premiers</strong> jusqu'à 100.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> des nombres premiers géants protègent tes paiements sur Internet. On les retrouvera au chapitre 5.</p>
+    <a class="jouer" href="jeux/tamis/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c1">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/cesar.webp" alt="" loading="lazy">
+      <span class="numero">4</span>
+      <div>
+        <h2>Le message de César</h2>
+        <p class="nom-savant">le chiffrement par décalage, cassé par al-Kindi</p>
+      </div>
+      <span class="date">−50 / an 850</span>
+    </div>
+    <p class="idee">César remplaçait chaque lettre par celle qui se trouve <strong>3 places plus loin</strong> dans l'alphabet. 900 ans plus tard, à Bagdad, al-Kindi a trouvé comment casser n'importe quel message de ce genre, sans connaître la clé.</p>
+    <div class="exemple"><span>ROME</span> → <b>+3</b> → <span>URPH</span></div>
+    <h3>La recette d'al-Kindi</h3>
+    <ol>
+      <li>Compter combien de fois chaque lettre apparaît dans le message secret.</li>
+      <li>En français, la lettre la plus fréquente est presque toujours le E.</li>
+      <li>La lettre la plus fréquente du message secret est donc sûrement un E : on en déduit le décalage.</li>
+    </ol>
+    <p class="chiffre">Il n'existe que <strong>25 décalages</strong> : on peut même tous les essayer. Si on mélange toutes les lettres, il y a des milliards de milliards de clés, mais le comptage des lettres marche encore.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le comptage des lettres a fait tomber presque tous les codes secrets pendant 1 000 ans, jusqu'aux machines du chapitre 2.</p>
+    <a class="jouer" href="jeux/cesar/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c1">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/coupe-en-deux.webp" alt="" loading="lazy">
+      <span class="numero">5</span>
+      <div>
+        <h2>Coupe en deux</h2>
+        <p class="nom-savant">la recherche par dichotomie</p>
+      </div>
+      <span class="date">aussi vieux que les dictionnaires</span>
+    </div>
+    <p class="idee">Pour trouver un nombre caché entre 1 et 100, on vise toujours <strong>le milieu</strong> de ce qui reste. À chaque réponse, la moitié des nombres disparaît.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Regarder les nombres encore possibles (au début : 1 à 100).</li>
+      <li>Proposer celui du milieu.</li>
+      <li>« Plus grand » : on jette toute la moitié du bas. « Plus petit » : on jette celle du haut.</li>
+      <li>Recommencer jusqu'à trouver.</li>
+    </ol>
+    <p class="chiffre">100 → 50 → 25 → 12 → 6 → 3 → 1 : <strong>7 essais au plus</strong>. Pour un million de nombres, 20 essais suffisent.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> chercher un mot dans le dictionnaire, retrouver un contact dans ton téléphone, ou chercher à partir de quelle version un bug est apparu.</p>
+    <a class="jouer" href="jeux/coupe-en-deux/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c1">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/ranger-cartes.webp" alt="" loading="lazy">
+      <span class="numero">6</span>
+      <div>
+        <h2>Ranger ses cartes</h2>
+        <p class="nom-savant">le tri par insertion</p>
+      </div>
+      <span class="date">geste de joueur de cartes</span>
+    </div>
+    <p class="idee">C'est ce que tu fais sans y penser quand tu ramasses des cartes : tu prends la suivante et tu la <strong>glisses à sa place</strong> parmi celles déjà rangées dans ta main.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>La première carte est « rangée » toute seule.</li>
+      <li>Prendre la carte suivante.</li>
+      <li>La faire reculer vers la gauche tant que la carte d'à côté est plus grande.</li>
+      <li>Elle s'arrête à sa place. Recommencer avec la suivante.</li>
+    </ol>
+    <div class="exemple">
+      <span>5 2 8 3</span> → <span><b>2</b> 5 8 3</span> → <span>2 5 <b>8</b> 3</span> → <span>2 <b>3</b> 5 8</span>
+    </div>
+    <p class="chiffre">Très rapide si c'est presque rangé, lent si c'est tout mélangé : pour 10 cartes à l'envers, jusqu'à 45 échanges.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> ranger un jeu de cartes, des copies par ordre alphabétique, ou ajouter un score dans un tableau des meilleurs scores.</p>
+    <a class="jouer" href="jeux/ranger-cartes/index.html">Jouer →</a>
+  </article>
+
+  <section class="chapitre c2" id="ch2">
+    <img class="medaillon" src="images/frise/ch2.webp" alt="">
+    <p class="ch-num">Chapitre 2 · 1930 – 1955</p>
+    <h2 class="ch-titre">Les machines à calculer</h2>
+    <p class="ch-intro">La guerre et les premiers ordinateurs : il faut chiffrer, déchiffrer, et écrire les recettes pour qu'une machine les suive toute seule.</p>
+  </section>
+
+  <article class="fiche c2">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/turing.webp" alt="" loading="lazy">
+      <span class="numero">7</span>
+      <div>
+        <h2>La machine de Turing</h2>
+        <p class="nom-savant">le modèle de tous les ordinateurs</p>
+      </div>
+      <span class="date">1936</span>
+    </div>
+    <p class="idee">Alan Turing se demande : qu'est-ce que « calculer » ? Sa réponse tient dans une machine imaginaire toute simple : un <strong>ruban</strong> de cases, une <strong>tête</strong> qui lit et écrit, et une petite <strong>table de règles</strong>.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>La tête lit la case sous elle.</li>
+      <li>Elle cherche la règle qui correspond à son état et à ce qu'elle lit.</li>
+      <li>La règle dit quoi écrire, de quel côté avancer, et dans quel état passer.</li>
+      <li>Recommencer jusqu'à la règle « stop ».</li>
+    </ol>
+    <p class="chiffre">Avec seulement ça, on peut calculer <strong>tout</strong> ce que calcule un ordinateur. Ton téléphone, c'est cette machine, avec des milliards de cases et des milliards de pas par seconde.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> tous les ordinateurs, consoles et téléphones suivent ce modèle. Turing l'a inventé avant même qu'ils existent.</p>
+    <a class="jouer" href="jeux/turing/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c2">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/enigma.webp" alt="" loading="lazy">
+      <span class="numero">8</span>
+      <div>
+        <h2>La machine Enigma</h2>
+        <p class="nom-savant">le chiffrement à rotors, cassé à Bletchley Park</p>
+      </div>
+      <span class="date">1940</span>
+    </div>
+    <p class="idee">César tombait parce qu'une lettre se codait toujours pareil. Enigma change de code <strong>à chaque lettre tapée</strong> : des roues (les rotors) tournent d'un cran à chaque touche.</p>
+    <div class="exemple"><span>AAAAA</span> → <b>Enigma</b> → <span>BDZGO</span></div>
+    <h3>Comment Turing l'a cassée</h3>
+    <ol>
+      <li>Deviner un mot du message (les Allemands envoyaient chaque matin un bulletin météo).</li>
+      <li>Utiliser la faille : avec Enigma, une lettre ne se code <strong>jamais</strong> en elle-même. Ça montre où le mot peut se trouver.</li>
+      <li>Une machine, la « Bombe », essaie très vite tous les réglages jusqu'à faire apparaître le mot.</li>
+    </ol>
+    <p class="chiffre">Environ <strong>159 milliards de milliards</strong> de réglages possibles, contre 25 pour César. Et pourtant, une seule faille a suffi.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> selon des historiens, casser Enigma a raccourci la guerre d'environ deux ans. Leçon gardée par les codes d'aujourd'hui : un secret ne doit avoir aucune faille, même petite.</p>
+    <a class="jouer" href="jeux/enigma/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c2">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/huffman.webp" alt="" loading="lazy">
+      <span class="numero">9</span>
+      <div>
+        <h2>Le code Morse malin</h2>
+        <p class="nom-savant">le codage de Huffman</p>
+      </div>
+      <span class="date">1952</span>
+    </div>
+    <p class="idee">Pour envoyer un message en 0 et 1, on donne des codes <strong>courts aux lettres fréquentes</strong> et des codes longs aux lettres rares. Morse en avait eu l'idée (E = un seul point) ; David Huffman, étudiant, a trouvé la recette du meilleur code possible.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Compter chaque lettre et la mettre dans un petit sac avec son nombre.</li>
+      <li>Prendre les 2 sacs les plus légers et les réunir dans un nouveau sac.</li>
+      <li>Recommencer jusqu'à n'avoir qu'un seul sac : c'est un arbre.</li>
+      <li>Le chemin jusqu'à chaque lettre (gauche = 0, droite = 1) est son code.</li>
+    </ol>
+    <p class="chiffre">ABRACADABRA : 11 lettres × 8 = 88 bits normalement, <strong>23 bits</strong> avec Huffman. Le message a maigri des trois quarts.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les fichiers ZIP, les photos JPEG et la musique MP3 l'utilisent. C'est lui qui allège la photo que tu envoies.</p>
+    <a class="jouer" href="jeux/huffman/index.html">Jouer →</a>
+  </article>
+
+  <section class="chapitre c3" id="ch3">
+    <img class="medaillon" src="images/frise/ch3.webp" alt="">
+    <p class="ch-num">Chapitre 3 · 1956 – 1968</p>
+    <h2 class="ch-titre">Trouver son chemin</h2>
+    <p class="ch-intro">Au chapitre 2, Turing a montré qu'une machine peut suivre n'importe quelle recette. Les premiers ordinateurs sont là : on leur demande de trouver le chemin le plus court, puis le moins cher, puis le plus malin.</p>
+  </section>
+
+  <article class="fiche c3">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/tache-encre.webp" alt="" loading="lazy">
+      <span class="numero">10</span>
+      <div>
+        <h2>La tache d'encre</h2>
+        <p class="nom-savant">le plus court chemin (parcours en largeur)</p>
+      </div>
+      <span class="date">1959</span>
+    </div>
+    <p class="idee">Pour sortir d'un labyrinthe par le chemin le plus court, on fait comme une goutte d'encre qui <strong>s'étale case par case</strong> depuis le départ. La première fois que l'encre touche l'arrivée, on tient le plus court chemin.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Écrire 0 sur la case de départ.</li>
+      <li>Écrire 1 sur toutes les cases libres qui la touchent, puis 2 sur leurs voisines encore vides, puis 3…</li>
+      <li>Ne jamais réécrire sur une case déjà numérotée.</li>
+      <li>Arrivé au but, remonter les numéros à l'envers (8, 7, 6… 0) : c'est le chemin.</li>
+    </ol>
+    <div class="labyrinthe" aria-label="Exemple de labyrinthe numéroté">
+      <span class="chemin">D</span><span class="chemin">1</span><span class="mur"></span><span>7</span><span>8</span>
+      <span>1</span><span class="chemin">2</span><span class="mur"></span><span>6</span><span class="mur"></span>
+      <span class="mur"></span><span class="chemin">3</span><span class="chemin">4</span><span class="chemin">5</span><span class="chemin">6</span>
+      <span>13</span><span class="mur"></span><span class="mur"></span><span class="mur"></span><span class="chemin">7</span>
+      <span>12</span><span>11</span><span>10</span><span>9</span><span class="chemin arrivee">8</span>
+    </div>
+    <p class="chiffre">Ici l'arrivée porte le numéro 8 : impossible de faire moins de <strong>8 pas</strong>. L'encre a tout essayé en même temps, donc aucun raccourci ne lui a échappé.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le GPS qui cherche ton trajet, les ennemis d'un jeu vidéo qui te poursuivent, l'outil « pot de peinture » qui remplit une zone dans Paint. Cette encre qui avance pas à pas resservira : A* (fiche 12) va la rendre plus maligne.</p>
+    <a class="jouer" href="jeux/tache-encre/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c3">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/chemin-moins-cher.webp" alt="" loading="lazy">
+      <span class="numero">11</span>
+      <div>
+        <h2>Le chemin le moins cher</h2>
+        <p class="nom-savant">l'algorithme de Dijkstra</p>
+      </div>
+      <span class="date">1956</span>
+    </div>
+    <p class="idee">L'encre compte des <strong>pas</strong>, comme si toutes les routes se valaient. Mais une autoroute et un chemin de terre, ce n'est pas pareil ! Ici chaque route a une <strong>durée</strong>, et on cherche le trajet le plus rapide, pas celui avec le moins de routes.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Écrire 0 sur la ville de départ, et « ? » sur toutes les autres.</li>
+      <li>Parmi les villes pas encore <strong>validées</strong>, prendre celle qui a le plus petit nombre, et la valider : ce nombre ne bougera plus.</li>
+      <li>Pour chacune de ses voisines : son nombre + la durée de la route. Si c'est plus petit que ce qui est écrit chez la voisine, on remplace.</li>
+      <li>Recommencer jusqu'à valider l'arrivée.</li>
+    </ol>
+    <svg class="graphe" viewBox="0 0 360 230" role="img" aria-label="Exemple : de D à A, le trajet D, C, B, A dure 6 minutes">
+      <g class="routes">
+        <line x1="40" y1="115" x2="170" y2="40"/><line x1="40" y1="115" x2="170" y2="190" class="choisie"/>
+        <line x1="170" y1="190" x2="170" y2="40" class="choisie"/><line x1="170" y1="40" x2="320" y2="40" class="choisie"/>
+        <line x1="170" y1="190" x2="320" y2="190"/><line x1="320" y1="190" x2="320" y2="40"/>
+      </g>
+      <g class="durees">
+        <text x="92" y="66">4</text><text x="92" y="176">1</text><text x="180" y="120">2</text>
+        <text x="245" y="30">3</text><text x="245" y="210">5</text><text x="332" y="120">1</text>
+      </g>
+      <g class="villes">
+        <circle cx="40" cy="115" r="22" class="depart"/><text x="40" y="111">D</text><text x="40" y="128" class="cout">0</text>
+        <circle cx="170" cy="40" r="22"/><text x="170" y="36">B</text><text x="170" y="53" class="cout">3</text>
+        <circle cx="170" cy="190" r="22"/><text x="170" y="186">C</text><text x="170" y="203" class="cout">1</text>
+        <circle cx="320" cy="190" r="22"/><text x="320" y="186">E</text><text x="320" y="203" class="cout">6</text>
+        <circle cx="320" cy="40" r="22" class="arrivee"/><text x="320" y="36">A</text><text x="320" y="53" class="cout">6</text>
+      </g>
+    </svg>
+    <p class="chiffre">La route directe D → B dure 4 minutes. Mais en passant par C, on arrive à B en 1 + 2 = <strong>3 minutes</strong> : le détour est plus rapide ! Au final, D → C → B → A dure <strong>6 minutes</strong>, contre 7 par l'autre côté (D → C → E → A).</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le GPS qui évite les bouchons, le trajet le moins cher en train ou en avion, et le chemin que suivent tes messages sur Internet, d'ordinateur en ordinateur. Le petit marcheur de Google (chapitre 5) se promène sur le même genre de réseau.</p>
+    <a class="jouer" href="jeux/chemin-moins-cher/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c3">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/a-etoile.webp" alt="" loading="lazy">
+      <span class="numero">12</span>
+      <div>
+        <h2>La course : l'encre contre A*</h2>
+        <p class="nom-savant">A étoile, le GPS qui vise</p>
+      </div>
+      <span class="date">1968</span>
+    </div>
+    <p class="idee">L'encre (fiche 10) s'étale dans <strong>tous les sens</strong>, même à l'opposé de l'arrivée. A* est plus malin : il sait à peu près où est l'arrivée, et il explore d'abord les cases qui vont <strong>dans la bonne direction</strong>.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Pour chaque case, deux nombres : <strong>g</strong> = les pas déjà faits depuis le départ, et <strong>h</strong> = la distance restante à vol d'oiseau.</li>
+      <li>Toujours explorer la case qui a le plus petit <strong>g + h</strong> : celle qui promet le trajet total le plus court.</li>
+      <li>Comme h ne surestime jamais la distance, A* trouve quand même le vrai plus court chemin.</li>
+    </ol>
+    <p class="chiffre">En ville, A* explore souvent <strong>5 à 10 fois moins</strong> de cases que l'encre. Mais devant un grand mur en forme de U, il fonce dedans et perd une bonne partie de son avance !</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les GPS, les personnages de jeux vidéo qui se déplacent, et les robots aspirateurs. A* utilise une estimation pour aller plus vite : les machines du chapitre 6 iront plus loin, en apprenant elles-mêmes à estimer.</p>
+    <a class="jouer" href="jeux/a-etoile/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c3">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/tournee-livreur.webp" alt="" loading="lazy">
+      <span class="numero">13</span>
+      <div>
+        <h2>La tournée du livreur</h2>
+        <p class="nom-savant">le problème du voyageur de commerce</p>
+      </div>
+      <span class="date">toujours pas résolu</span>
+    </div>
+    <p class="idee">Un livreur doit passer par toutes les maisons et revenir au dépôt. Dans quel ordre, pour rouler le moins possible ? Ça a l'air simple, et c'est pourtant un des problèmes <strong>les plus durs</strong> de l'informatique : personne ne connaît de recette rapide qui donne toujours la meilleure tournée.</p>
+    <h3>Les astuces</h3>
+    <ol>
+      <li><strong>Le plus proche voisin :</strong> toujours aller à la maison la plus proche pas encore livrée. Rapide, mais pas parfait.</li>
+      <li><strong>Démêler les croisements :</strong> si deux routes de la tournée se croisent, on les « décroise ». C'est toujours plus court !</li>
+      <li>Recommencer tant qu'on gagne quelque chose.</li>
+    </ol>
+    <p class="chiffre">10 maisons : <strong>3 628 800</strong> ordres possibles, un ordinateur les essaie tous en un clin d'œil. 25 maisons : environ <strong>15 millions de milliards de milliards</strong>. Même tous les ordinateurs du monde n'y arriveraient pas.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les livreurs de colis, le ramassage des poubelles, les robots d'entrepôt, et même le perçage des trous dans les cartes électroniques. Comme les clés d'Enigma (chapitre 2), les possibilités explosent : on se contente donc d'une très bonne tournée, sans prouver que c'est la meilleure.</p>
+    <a class="jouer" href="jeux/tournee-livreur/index.html">Jouer →</a>
+  </article>
+
+  <section class="chapitre c4" id="ch4">
+    <img class="medaillon" src="images/frise/ch4.webp" alt="">
+    <p class="ch-num">Chapitre 4 · 1569 – 1995</p>
+    <h2 class="ch-titre">La Terre vue d'en haut</h2>
+    <p class="ch-intro">On sait trouver un chemin (chapitre 3). Encore faut-il une carte, et savoir où l'on est. L'histoire commence bien avant les ordinateurs : Ératosthène, celui du tamis (chapitre 1), avait déjà mesuré le tour de la Terre. Mettre la Terre ronde sur un écran plat, la dessiner sans tout charger, se repérer : les algorithmes des cartes, de Terravision à Google Earth.</p>
+  </section>
+
+  <article class="fiche c4">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/terre-a-plat.webp" alt="" loading="lazy">
+      <span class="numero">14</span>
+      <div>
+        <h2>La Terre à plat</h2>
+        <p class="nom-savant">la projection de Mercator</p>
+      </div>
+      <span class="date">1569</span>
+    </div>
+    <p class="idee">Essaie d'aplatir une peau d'orange sans la déchirer : impossible. Pour faire une carte rectangulaire, Mercator (en 1569) a choisi d'<strong>étirer</strong> la Terre, de plus en plus en s'approchant des pôles.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Les méridiens (lignes nord-sud), qui se rejoignent aux pôles sur le globe, deviennent des droites parallèles.</li>
+      <li>Du coup, près des pôles, tout est élargi. Pour garder les bonnes formes, on étire aussi en hauteur, d'autant.</li>
+      <li>Les formes restent justes (pratique pour naviguer), mais les <strong>tailles</strong> deviennent fausses.</li>
+    </ol>
+    <p class="chiffre">Sur Google Maps, le Groenland a l'air aussi grand que l'Afrique. En vrai, l'Afrique est <strong>14 fois plus grande</strong> !</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> Google Maps et presque toutes les cartes en ligne utilisent Mercator, parce qu'un carrefour y garde sa vraie forme. Google Earth, lui, montre un globe : pas de déformation.</p>
+    <a class="jouer" href="jeux/terre-a-plat/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c4">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/simplifier-cote.webp" alt="" loading="lazy">
+      <span class="numero">15</span>
+      <div>
+        <h2>Simplifier une côte</h2>
+        <p class="nom-savant">l'algorithme de Douglas-Peucker</p>
+      </div>
+      <span class="date">1973</span>
+    </div>
+    <p class="idee">Une côte comme celle de la Bretagne compte des millions de points. Quand tu dézoomes, inutile de tous les dessiner : on garde seulement <strong>les points qui comptent</strong>, ceux qui changent vraiment la forme.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Tirer un trait droit entre le premier et le dernier point.</li>
+      <li>Chercher le point de la côte le plus éloigné de ce trait.</li>
+      <li>S'il est tout près (moins que la tolérance) : le trait droit suffit, on jette tous les points du milieu.</li>
+      <li>Sinon, on le garde, et on recommence sur les deux morceaux, à gauche et à droite.</li>
+    </ol>
+    <p class="chiffre">Pour une carte de France vue en entier, garder <strong>1 point sur 100</strong> suffit : l'œil ne voit pas la différence.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les cartes en ligne, le tracé de ta course dans une appli de sport, et les dessins vectoriels qu'on allège. C'est un cousin du code Morse malin (chapitre 2) : on allège en gardant l'essentiel. Mais ici on perd un peu de détail, alors que Huffman ne perd rien.</p>
+    <a class="jouer" href="jeux/simplifier-cote/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c4">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/zoom-infini.webp" alt="" loading="lazy">
+      <span class="numero">16</span>
+      <div>
+        <h2>Le zoom infini</h2>
+        <p class="nom-savant">le quadtree (l'arbre à quatre branches)</p>
+      </div>
+      <span class="date">1974</span>
+    </div>
+    <p class="idee">La Terre entière en photo, c'est des milliards de pixels : impossible de tout charger. L'idée de Terravision, reprise par Google Earth : couper le monde en <strong>4 carrés</strong>, chaque carré en 4, et encore en 4… et ne charger que les carrés que tu regardes.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Niveau 0 : une seule image floue de toute la Terre.</li>
+      <li>Quand tu zoomes sur un carré, on le remplace par ses 4 « enfants », plus détaillés.</li>
+      <li>Les carrés hors de l'écran ne sont jamais chargés.</li>
+      <li>Pendant que les enfants arrivent, on affiche le parent agrandi : c'est le flou qui devient net.</li>
+    </ol>
+    <svg class="quadtree" viewBox="0 0 200 200" role="img" aria-label="Un carré découpé en 4, puis un des quarts encore en 4, et ainsi de suite vers une maison">
+      <rect x="0" y="0" width="200" height="200"/>
+      <path d="M100 0V200M0 100H200"/>
+      <path d="M150 100V200M100 150H200" class="n2"/>
+      <path d="M125 150V200M100 175H150" class="n3"/>
+      <path d="M137.5 175V200M125 187.5H150" class="n4"/>
+      <rect x="125" y="175" width="12.5" height="12.5" class="vise"/>
+    </svg>
+    <p class="chiffre">Au niveau 20 (on voit les voitures), le monde compte <strong>1 000 milliards</strong> de carrés. Ton écran n'en affiche qu'<strong>une vingtaine</strong>.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> Google Earth, Google Maps, les jeux vidéo à grand monde ouvert, et les photos de très haute définition qu'on explore en zoomant. Couper en 4, encore et encore : c'est la recette de « Coupe en deux » (chapitre 1), mais sur une surface.</p>
+    <a class="jouer" href="jeux/zoom-infini/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c4">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/satellites.webp" alt="" loading="lazy">
+      <span class="numero">17</span>
+      <div>
+        <h2>Où est le téléphone ?</h2>
+        <p class="nom-savant">la trilatération du GPS</p>
+      </div>
+      <span class="date">1995</span>
+    </div>
+    <p class="idee">Une trentaine de satellites tournent autour de la Terre. Chacun crie sans arrêt : <em>« Je suis le satellite n° 12, je suis ici, et il est exactement 14 h 03 min 22,000 000 s. »</em> Ton téléphone mesure le <strong>retard</strong> du message, et en déduit à quelle distance est chaque satellite.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Retard × vitesse de la lumière (300 000 km/s) = distance au satellite.</li>
+      <li>1 satellite : tu es quelque part sur un cercle autour de lui (en vrai, une sphère).</li>
+      <li>2 satellites : les deux cercles se croisent en 2 points seulement.</li>
+      <li>3 satellites : un seul point commun. Tu es là !</li>
+      <li>Un 4ᵉ satellite sert à corriger l'horloge du téléphone, bien moins précise que celles des satellites.</li>
+    </ol>
+    <svg class="trilateration" viewBox="0 0 360 260" role="img" aria-label="Trois cercles autour de trois satellites se croisent en un seul point : le téléphone">
+      <circle class="onde" cx="40" cy="40" r="165.5"/>
+      <circle class="onde" cx="330" cy="40" r="156.5"/>
+      <circle class="onde" cx="170" cy="230" r="121.7"/>
+      <text x="40" y="47" class="sat">🛰️</text><text x="58" y="30" class="num">1</text>
+      <text x="330" y="47" class="sat">🛰️</text><text x="312" y="30" class="num">2</text>
+      <text x="170" y="237" class="sat">🛰️</text><text x="190" y="245" class="num">3</text>
+      <circle class="tel" cx="190" cy="110" r="9"/>
+      <text x="232" y="106" class="ici">Ici !</text>
+    </svg>
+    <p class="chiffre">Il faut une précision folle : une erreur d'<strong>un millième de seconde</strong> sur l'horloge, et tu te trompes de <strong>300 km</strong> ! D'où les horloges atomiques à bord des satellites.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le GPS de ton téléphone ou de la voiture, les montres de sport, et même les secours qui localisent un appel. Une fois ta position trouvée, le GPS calcule ton trajet avec « Le chemin le moins cher » (fiche 11). Et ce téléphone, on le suit toute une journée au chapitre 5.</p>
+    <a class="jouer" href="jeux/satellites/index.html">Jouer →</a>
+  </article>
+
+  <section class="chapitre c5" id="ch5">
+    <img class="medaillon" src="images/frise/ch5.webp" alt="">
+    <p class="ch-num">Chapitre 5 · Aujourd'hui, dans ta poche</p>
+    <h2 class="ch-titre">Une journée avec ton téléphone</h2>
+    <p class="ch-intro">Du réveil au coucher, chaque geste sur ton téléphone cache un algorithme. Les chapitres d'avant y sont tous : les nombres premiers et Euclide (chapitre 1), Huffman (chapitre 2), le GPS et les cartes (chapitres 3 et 4).</p>
+  </section>
+
+  <article class="fiche c5">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/autocompletion.webp" alt="" loading="lazy">
+      <span class="numero">18</span>
+      <div>
+        <h2>Le mot qui se devine</h2>
+        <p class="nom-savant">l'arbre de préfixes</p>
+      </div>
+      <span class="date">8 h – un message</span>
+    </div>
+    <p class="idee">Tu tapes « bon… » et le téléphone propose déjà « bonjour ». Il ne relit pas tout son dictionnaire : il range les mots dans un <strong>arbre</strong> où chaque lettre est une branche.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Ranger tous les mots dans l'arbre : les mots qui commencent pareil partagent les mêmes branches.</li>
+      <li>À chaque lettre tapée, descendre d'une branche.</li>
+      <li>Regarder seulement le petit bout d'arbre qui reste en dessous, et proposer les 3 mots les plus utilisés.</li>
+      <li>Quand tu choisis un mot, il gagne un point : le téléphone apprend tes habitudes.</li>
+    </ol>
+    <p class="chiffre">Un dictionnaire de 300 000 mots, mais après « bonj », il ne reste plus qu'<strong>une poignée de mots</strong> à regarder.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le clavier du téléphone, la barre de recherche qui complète ta question, le carnet de contacts.</p>
+    <a class="jouer" href="jeux/autocompletion/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c5">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/correcteur.webp" alt="" loading="lazy">
+      <span class="numero">19</span>
+      <div>
+        <h2>La faute de frappe</h2>
+        <p class="nom-savant">la distance d'édition (Levenshtein, 1965)</p>
+      </div>
+      <span class="date">8 h 01 – le correcteur</span>
+    </div>
+    <p class="idee">Tu tapes « bonjoru », le téléphone corrige en « bonjour ». Il cherche dans le dictionnaire le mot le plus <strong>proche</strong> : celui qu'on obtient avec le moins de retouches.</p>
+    <div class="exemple"><span>CHAT</span> → <b>3 retouches</b> → <span>CHIEN</span></div>
+    <h3>La recette</h3>
+    <ol>
+      <li>Une retouche, c'est changer, ajouter ou enlever une lettre.</li>
+      <li>Résoudre d'abord les petits bouts de mots (« C » contre « C », « CH » contre « CHI »…), dans un tableau.</li>
+      <li>Chaque case du tableau se sert de ses 3 voisines déjà remplies : la plus petite, plus 1 si les lettres diffèrent.</li>
+      <li>La dernière case donne le nombre minimum de retouches.</li>
+    </ol>
+    <p class="chiffre">« bonjoru » est à <strong>2 retouches</strong> de « bonjour ». Aucun autre mot du dictionnaire n'est plus proche.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le correcteur du téléphone, le « Essayez avec cette orthographe » des moteurs de recherche, et la comparaison d'ADN en biologie.</p>
+    <a class="jouer" href="jeux/correcteur/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c5">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/cle-publique.webp" alt="" loading="lazy">
+      <span class="numero">20</span>
+      <div>
+        <h2>Le cadenas ouvert</h2>
+        <p class="nom-savant">le chiffrement à clé publique (Diffie-Hellman 1976, RSA 1977)</p>
+      </div>
+      <span class="date">12 h – le paiement</span>
+    </div>
+    <p class="idee">César, Enigma : il fallait d'abord se donner la clé <strong>en secret</strong>. Sur Internet, impossible : tout le monde peut écouter. L'idée géniale : envoyer un <strong>cadenas ouvert</strong>. N'importe qui peut le fermer, mais toi seul as la clé.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Choisir deux grands nombres premiers (le tamis du chapitre 1) et les multiplier.</li>
+      <li>Le résultat, c'est le cadenas : on le donne à tout le monde.</li>
+      <li>Pour ouvrir, il faut retrouver les deux nombres de départ. Multiplier est facile, redécouper est presque impossible.</li>
+      <li>La clé secrète se calcule avec… le carrelage d'Euclide.</li>
+    </ol>
+    <p class="chiffre">61 × 53 = 3 233 : facile. Retrouver 61 et 53 à partir de 3 233, c'est déjà plus long. Avec des nombres de <strong>600 chiffres</strong>, aucun ordinateur actuel n'y arrive.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le petit cadenas dans la barre du navigateur, les messageries chiffrées, la carte bancaire.</p>
+    <a class="jouer" href="jeux/cle-publique/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c5">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/qr-code.webp" alt="" loading="lazy">
+      <span class="numero">21</span>
+      <div>
+        <h2>Le QR code abîmé</h2>
+        <p class="nom-savant">les codes correcteurs d'erreurs (Hamming 1950, Reed-Solomon 1960)</p>
+      </div>
+      <span class="date">14 h – le menu du restaurant</span>
+    </div>
+    <p class="idee">Le QR code du menu est taché, et pourtant il marche. Il contient le message <strong>plus des cases de contrôle</strong> qui permettent de retrouver et réparer les morceaux abîmés.</p>
+    <h3>La recette (la plus simple)</h3>
+    <ol>
+      <li>Ranger le message dans une grille.</li>
+      <li>Ajouter une case à chaque ligne et chaque colonne pour que le nombre de cases noires soit toujours pair.</li>
+      <li>Si une case est abîmée, une ligne et une colonne deviennent impaires : leur croisement désigne la coupable.</li>
+      <li>On la retourne : le message est réparé.</li>
+    </ol>
+    <p class="chiffre">Un QR code au niveau le plus solide se lit encore avec environ <strong>30 % de dégâts</strong>.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les QR codes, les CD rayés qui jouent quand même, les photos envoyées depuis Mars, la mémoire des ordinateurs.</p>
+    <a class="jouer" href="jeux/qr-code/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c5">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/pagerank.webp" alt="" loading="lazy">
+      <span class="numero">22</span>
+      <div>
+        <h2>Le classement de Google</h2>
+        <p class="nom-savant">PageRank (Page et Brin, 1998)</p>
+      </div>
+      <span class="date">20 h – une recherche</span>
+    </div>
+    <p class="idee">Des millions de pages parlent de « recette de crêpes ». Laquelle mettre en premier ? Idée : une page est importante si des <strong>pages importantes</strong> font un lien vers elle.</p>
+    <h3>La recette du petit marcheur</h3>
+    <ol>
+      <li>Un marcheur arrive sur une page au hasard.</li>
+      <li>Il clique sur un des liens de la page, au hasard.</li>
+      <li>De temps en temps, il s'ennuie et saute sur n'importe quelle page.</li>
+      <li>Après des millions de sauts, les pages où il est passé le plus souvent sont les plus importantes.</li>
+    </ol>
+    <p class="chiffre">Créer plein de fausses pages qui pointent vers la tienne rapporte souvent <strong>moins</strong> qu'un seul lien venu d'un grand journal. C'est pour ça que la triche marche mal.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les moteurs de recherche, les suggestions d'amis sur les réseaux, et même la biologie pour repérer les protéines clés.</p>
+    <a class="jouer" href="jeux/pagerank/index.html">Jouer →</a>
+  </article>
+
+  <section class="chapitre c6" id="ch6">
+    <img class="medaillon" src="images/frise/ch6.webp" alt="">
+    <p class="ch-num">Chapitre 6 · Jusqu'à l'IA</p>
+    <h2 class="ch-titre">Les machines qui apprennent</h2>
+    <p class="ch-intro">Jusqu'ici, on écrivait la recette. Maintenant, la machine la fabrique elle-même à partir d'exemples. C'est le but de tout le voyage : comprendre comment marche une IA.</p>
+  </section>
+
+  <article class="fiche c6">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/voisins.webp" alt="" loading="lazy">
+      <span class="numero">23</span>
+      <div>
+        <h2>Qui se ressemble s'assemble</h2>
+        <p class="nom-savant">les k plus proches voisins (Fix et Hodges, 1951)</p>
+      </div>
+      <span class="date">1951</span>
+    </div>
+    <p class="idee">Un fruit inconnu : pomme ou poire ? Personne n'écrit de recette. La machine regarde seulement <strong>les exemples qui lui ressemblent le plus</strong>, et les fait voter.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Garder en mémoire beaucoup d'exemples déjà étiquetés (« ceci est une pomme »).</li>
+      <li>Pour un objet inconnu, mesurer sa distance à chaque exemple.</li>
+      <li>Prendre les k plus proches (par exemple 3).</li>
+      <li>Ils votent : la majorité gagne.</li>
+    </ol>
+    <p class="chiffre">Avec k = 1, un seul exemple mal étiqueté peut tout fausser. Avec k = 5, le vote <strong>lisse les erreurs</strong>.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> « ceux qui ont aimé ce film ont aussi aimé… », la lecture des chiffres écrits à la main, le diagnostic par ressemblance.</p>
+    <a class="jouer" href="jeux/voisins/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c6">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/neurone.webp" alt="" loading="lazy">
+      <span class="numero">24</span>
+      <div>
+        <h2>Le neurone qui apprend</h2>
+        <p class="nom-savant">le perceptron (Rosenblatt, 1958), puis les réseaux de neurones</p>
+      </div>
+      <span class="date">1958</span>
+    </div>
+    <p class="idee">Un neurone artificiel, c'est une petite balance : chaque information a un <strong>poids</strong>, on additionne, et si ça dépasse un seuil, il répond « oui ». Apprendre, c'est régler les poids.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Montrer un exemple au neurone.</li>
+      <li>S'il a bon, ne rien toucher.</li>
+      <li>S'il se trompe, bouger un peu ses poids dans le bon sens.</li>
+      <li>Recommencer avec tous les exemples, encore et encore.</li>
+    </ol>
+    <p class="chiffre">Un neurone seul ne sait tracer qu'une ligne droite : certains problèmes lui sont impossibles. En mettant <strong>plusieurs couches</strong> de neurones, la frontière peut prendre n'importe quelle forme.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> les IA d'aujourd'hui sont des réseaux de neurones, avec des milliards de poids au lieu de 3 : reconnaissance de visage, traduction, voitures autonomes.</p>
+    <a class="jouer" href="jeux/neurone/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c6">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/allumettes.webp" alt="" loading="lazy">
+      <span class="numero">25</span>
+      <div>
+        <h2>La boîte d'allumettes qui joue</h2>
+        <p class="nom-savant">l'apprentissage par renforcement (MENACE, Donald Michie, 1961)</p>
+      </div>
+      <span class="date">1961</span>
+    </div>
+    <p class="idee">Des boîtes d'allumettes remplies de perles de couleur apprennent le morpion. On ne leur explique rien : on les <strong>récompense</strong> quand elles gagnent et on les <strong>punit</strong> quand elles perdent.</p>
+    <h3>La recette</h3>
+    <ol>
+      <li>Une boîte par situation de jeu, avec des perles d'une couleur par case libre.</li>
+      <li>Pour jouer, tirer une perle au hasard dans la boîte de la situation.</li>
+      <li>Partie gagnée : ajouter des perles de la couleur jouée. Perdue : en retirer.</li>
+      <li>Après des centaines de parties, les bons coups ont presque toutes les perles.</li>
+    </ol>
+    <p class="chiffre">La vraie machine de Michie comptait environ <strong>300 boîtes</strong>. Elle a appris à ne presque plus perdre en quelques centaines de parties.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> le même principe, en beaucoup plus grand, a appris le jeu de go à AlphaGo en jouant contre lui-même, et apprend à des robots à marcher.</p>
+    <a class="jouer" href="jeux/allumettes/index.html">Jouer →</a>
+  </article>
+
+  <article class="fiche c6">
+    <div class="tete">
+      <img class="vignette" src="images/fiches/mot-suivant.webp" alt="" loading="lazy">
+      <span class="numero">26</span>
+      <div>
+        <h2>Deviner le mot suivant</h2>
+        <p class="nom-savant">des chaînes de Markov aux IA comme ChatGPT</p>
+      </div>
+      <span class="date">1913 → aujourd'hui</span>
+    </div>
+    <p class="idee">Une IA qui écrit fait une seule chose : <strong>deviner le mot suivant</strong>, encore et encore. Tout le secret est dans la façon de deviner.</p>
+    <h3>La recette, du plus simple au plus fort</h3>
+    <ol>
+      <li>1913 : Markov compte quelle lettre suit quelle autre dans un poème. On peut faire pareil avec les mots, puis tirer le suivant avec un dé pesé.</li>
+      <li>Regarder plusieurs mots en arrière rend les phrases plus justes… mais il faudrait un livre gigantesque.</li>
+      <li>Aujourd'hui : un immense réseau de neurones lit des milliers de milliards de mots et apprend à deviner le suivant.</li>
+      <li>Son astuce, « l'attention » : regarder tous les mots d'avant et choisir ceux qui comptent.</li>
+    </ol>
+    <p class="chiffre">Euclide écrivait sa recette à la main. Les IA d'aujourd'hui <strong>fabriquent leurs propres recettes</strong> à partir d'exemples. C'est tout le chemin de ce parcours.</p>
+    <p class="vrai-monde"><strong>Dans la vraie vie :</strong> ChatGPT, Claude, les traducteurs automatiques, et la suggestion de mots de ton téléphone (le chapitre 5) en version géante.</p>
+    <a class="jouer" href="jeux/mot-suivant/index.html">Jouer →</a>
+  </article>
+
+</main>
+<script>
+// le lavis peint (3 hauteurs d'écran) remonte doucement : sable en haut de la page, violet tout en bas
+const fond = document.getElementById('fond');
+function placer() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const f = max > 0 ? scrollY / max : 0;
+  fond.style.transform = 'translateY(' + (-f * 2 * innerHeight) + 'px)';
+}
+addEventListener('scroll', placer, { passive: true });
+addEventListener('resize', placer);
+placer();
+</script>
+</body>
+</html>

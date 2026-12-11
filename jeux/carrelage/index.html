@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le carrelage parfait — l'algorithme d'Euclide</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟧</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le carrelage parfait</h1>
+  <p class="sous-titre">On veut carreler une pièce rectangulaire avec les plus grands carreaux carrés possibles, sans rien couper. Euclide a trouvé la recette il y a plus de 2&nbsp;300 ans.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">Toi, tu découpes</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi découpe</button>
+  </nav>
+
+  <div class="commandes">
+    <label class="choix-niveau">Niveau
+      <select id="niveau">
+        <option value="facile">Facile (jusqu'à 30)</option>
+        <option value="moyen">Moyen (jusqu'à 100)</option>
+        <option value="difficile">Difficile (grands nombres)</option>
+        <option value="piege">Cas piège</option>
+      </select>
+    </label>
+    <button id="btn-nouvelle">Nouvelle pièce</button>
+  </div>
+
+  <p class="recette"><strong>La recette :</strong> dans le rectangle, découpe le plus grand carré possible. Recommence avec ce qui reste. Quand il ne reste plus rien, le dernier carré est le carreau parfait.</p>
+
+  <p id="titre-piece" class="total"></p>
+  <svg id="piece" class="carte" role="img" aria-label="La pièce à carreler"></svg>
+
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <section id="panneau-toi">
+    <p class="consigne" id="consigne-toi"></p>
+    <div class="commandes" id="choix-taille"></div>
+  </section>
+
+  <section id="panneau-ordi" hidden>
+    <div class="commandes">
+      <button id="btn-pas">Pas suivant</button>
+      <button id="btn-lecture" class="vert">Lecture</button>
+      <button id="btn-recommencer">Recommencer</button>
+    </div>
+  </section>
+
+  <p id="bilan" class="bilan" aria-live="polite"></p>
+
+  <section class="calculs">
+    <h2>Les calculs</h2>
+    <ol id="journal"></ol>
+  </section>
+
+  <section class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <ul>
+      <li><strong>Simplifier une fraction.</strong> Le carreau parfait de 21 × 15 mesure 3. Donc 21/15 = 7/5 : on divise en haut et en bas par 3. Ce nombre s'appelle le PGCD, le « plus grand commun diviseur ».</li>
+      <li><strong>Les engrenages.</strong> Deux roues dentées de 21 et 15 dents se retrouvent dans leur position de départ au bout d'un certain nombre de tours. Le PGCD aide à le calculer.</li>
+      <li><strong>Les cartes bancaires.</strong> Le chiffrement RSA, qui protège ton paiement sur Internet, utilise cette recette d'Euclide avec des nombres de plusieurs centaines de chiffres. Un ordinateur la fait en un clin d'œil.</li>
+    </ul>
+  </section>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

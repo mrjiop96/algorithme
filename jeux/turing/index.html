@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La machine de Turing — le calcul le plus simple du monde</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎞️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="principal">
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>La machine de Turing</h1>
+  <p class="sous-titre">En 1936, Alan Turing imagine la machine la plus simple possible : un ruban de cases, une tête qui lit, écrit et se déplace, et une petite table de règles. Avec ça, on peut calculer tout ce qu'un ordinateur calcule.</p>
+
+  <nav class="niveaux" id="defis" aria-label="Défi"></nav>
+
+  <section class="defi">
+    <h2 id="defi-titre"></h2>
+    <p id="defi-consigne" class="consigne"></p>
+  </section>
+
+  <section class="machine">
+    <div class="choix-ruban">
+      <label>Ruban d'essai
+        <select id="choix-ruban"></select>
+      </label>
+    </div>
+    <div id="ruban" class="ruban" aria-label="Le ruban"></div>
+    <p class="compteur">État&nbsp;: <strong id="c-etat"></strong> &nbsp;·&nbsp; Pas&nbsp;: <strong id="c-pas">0</strong> &nbsp;·&nbsp; Uns écrits&nbsp;: <strong id="c-uns">0</strong></p>
+    <div class="commandes">
+      <button id="btn-pas">Un pas</button>
+      <button id="btn-lecture" class="vert">▶ Lecture</button>
+      <button id="btn-recommencer">↺ Recommencer</button>
+      <label>Vitesse
+        <select id="vitesse"><option value="900">Lente</option><option value="400" selected>Normale</option><option value="80">Rapide</option></select>
+      </label>
+    </div>
+    <p id="etat-machine" class="message" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>La table des règles</h2>
+    <p id="aide-table" class="petit"></p>
+    <div id="regles" class="regles"></div>
+  </section>
+
+  <div class="commandes lancer">
+    <button id="btn-lancer" class="gros">Lancer le test</button>
+    <button id="btn-solution" disabled>Voir une solution</button>
+  </div>
+  <p id="message" class="message" aria-live="polite"></p>
+  <section id="resultats" class="resultats" hidden></section>
+  <section id="solution-note" class="bilan" hidden></section>
+  <p id="zone-suivant" hidden><button id="btn-suivant" class="vert">Défi suivant →</button></p>
+
+  <aside class="vraie-vie">
+    <h2>Dans la vraie vie</h2>
+    <p>Ton téléphone, c'est cette machine, avec un ruban de plusieurs milliards de cases et des milliards de pas par seconde. Tout programme, d'un jeu vidéo à un traducteur, se ramène à lire, écrire et bouger, selon une table de règles. Turing a aussi cassé Enigma, la machine à coder de la fiche précédente : il a construit une machine pour essayer les réglages à sa place.</p>
+  </aside>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

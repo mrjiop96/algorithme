@@ -1,0 +1,57 @@
+:root {
+  --fond: #f4efe6;
+  --encre: #22303c;
+  --accent: #e0662f;
+  --vert: #2f8f5b;
+  --gris: #cfc8bc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--encre);
+}
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; text-align: center; }
+.retour { display: block; text-align: left; color: var(--encre); opacity: .7; text-decoration: none; margin-bottom: 8px; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -1px; }
+.sous-titre { margin: 4px 0 20px; opacity: .75; }
+
+.modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+button {
+  font: inherit; cursor: pointer; border: 2px solid var(--encre);
+  background: #fff; color: var(--encre); border-radius: 10px; padding: 8px 16px;
+}
+button:hover { background: var(--encre); color: #fff; }
+button:disabled { opacity: .4; cursor: default; background: #fff; color: var(--encre); }
+.mode.actif { background: var(--encre); color: #fff; }
+.vert { border-color: var(--vert); color: var(--vert); }
+.vert:hover { background: var(--vert); color: #fff; }
+
+.consigne { margin: 8px 0; }
+#form-essai { display: flex; gap: 8px; justify-content: center; }
+#saisie { width: 90px; font: inherit; font-size: 1.3rem; text-align: center; padding: 6px; border: 2px solid var(--encre); border-radius: 10px; }
+.proposition { font-size: 1.3rem; }
+.proposition strong { font-size: 2.2rem; color: var(--accent); }
+.reponses { display: flex; gap: 8px; justify-content: center; }
+
+.message { min-height: 1.6em; font-size: 1.25rem; font-weight: 600; margin: 16px 0 4px; }
+.message.gagne { color: var(--vert); }
+.compteur { margin: 0 0 12px; }
+
+.grille { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.case {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  background: #fff; border-radius: 6px; font-weight: 600; font-size: .95rem;
+  transition: background .3s, color .3s, transform .3s; user-select: none;
+}
+.case.cliquable { cursor: pointer; }
+.case.cliquable:hover { outline: 2px solid var(--accent); }
+.case.eliminee { background: var(--gris); color: #9a9287; transform: scale(.88); }
+.case.essai { background: var(--accent); color: #fff; transform: none; }
+.case.bonne { background: var(--vert); color: #fff; transform: scale(1.1); }
+
+.historique { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.historique li { background: #fff; border-radius: 8px; padding: 4px 10px; font-size: .9rem; }
+.rejouer { margin-top: 8px; }

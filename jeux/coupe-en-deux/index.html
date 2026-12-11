@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupe en deux — le jeu de la dichotomie</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Coupe en deux</h1>
+  <p class="sous-titre">Un nombre entre 1 et 100. Avec la bonne méthode, 7 essais suffisent toujours.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">Toi, tu cherches</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi cherche</button>
+  </nav>
+
+  <section id="panneau-toi">
+    <p class="consigne">J'ai choisi un nombre. Tape un nombre ou clique sur une case.</p>
+    <form id="form-essai">
+      <input id="saisie" type="number" min="1" max="100" placeholder="?" autocomplete="off">
+      <button type="submit">Essayer</button>
+    </form>
+  </section>
+
+  <section id="panneau-ordi" hidden>
+    <p class="consigne">Pense à un nombre entre 1 et 100 (garde-le dans ta tête), puis réponds-moi.</p>
+    <p class="proposition">Je propose : <strong id="proposition-ordi">50</strong></p>
+    <div class="reponses">
+      <button data-rep="petit">Plus petit</button>
+      <button data-rep="trouve" class="vert">Trouvé !</button>
+      <button data-rep="grand">Plus grand</button>
+    </div>
+  </section>
+
+  <p id="message" class="message" aria-live="polite"></p>
+  <p class="compteur">Essais : <strong id="nb-essais">0</strong> &nbsp;·&nbsp; Il reste <strong id="nb-restants">100</strong> nombres possibles</p>
+
+  <div id="grille" class="grille"></div>
+
+  <ol id="historique" class="historique"></ol>
+
+  <button id="btn-rejouer" class="rejouer">Nouvelle partie</button>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

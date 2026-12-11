@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le chemin le moins cher — l'algorithme de Dijkstra</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le chemin le moins cher</h1>
+  <p class="sous-titre">Va de D à A en perdant le moins de minutes possible. Le nombre sur chaque route, c'est sa durée : c'est l'algorithme de Dijkstra.</p>
+
+  <nav class="modes">
+    <button id="btn-mode-toi" class="mode actif">À toi</button>
+    <button id="btn-mode-ordi" class="mode">L'ordi (Dijkstra)</button>
+  </nav>
+
+  <label class="choix-niveau">Niveau
+    <select id="niveau">
+      <option value="facile">Facile</option>
+      <option value="moyen" selected>Moyen</option>
+      <option value="difficile">Difficile</option>
+    </select>
+  </label>
+
+  <section id="panneau-toi">
+    <p class="consigne">Clique sur les villes une par une depuis D, en suivant les routes. Reclique la ville précédente pour revenir en arrière.</p>
+    <p class="total">Total : <strong id="total">0</strong> min</p>
+  </section>
+
+  <section id="panneau-ordi" hidden>
+    <div class="commandes">
+      <button id="btn-pas">Pas suivant</button>
+      <button id="btn-auto">Lecture auto</button>
+      <label>Vitesse
+        <select id="vitesse">
+          <option value="1800">Lente</option>
+          <option value="1100" selected>Normale</option>
+          <option value="400">Rapide</option>
+        </select>
+      </label>
+    </div>
+    <p class="compteur">Villes validées : <strong id="nb-valides">0</strong> sur <span id="nb-villes">0</span></p>
+  </section>
+
+  <svg id="carte" class="carte" role="img" aria-label="La carte des villes et des routes"></svg>
+
+  <p id="message" class="message" aria-live="polite"></p>
+  <p id="bilan" class="bilan" aria-live="polite"></p>
+  <button id="btn-voir" class="vert" hidden>Voir ce que trouve Dijkstra</button>
+
+  <div class="actions">
+    <button id="btn-recommencer">Recommencer</button>
+    <button id="btn-nouveau">Nouvelle carte</button>
+  </div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>

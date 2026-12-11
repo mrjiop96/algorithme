@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le zoom infini — le quadtree de Google Earth</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="retour" href="../../index.html">← Tous les jeux</a>
+  <h1>Le zoom infini</h1>
+  <p class="sous-titre">Le monde est découpé en tuiles, façon quadtree : on ne charge que celles qu'on regarde. Trouve la maison cachée.</p>
+
+  <label class="choix-niveau">Niveau
+    <select id="niveau">
+      <option value="facile">Facile (boussole)</option>
+      <option value="moyen" selected>Moyen</option>
+      <option value="difficile">Difficile</option>
+    </select>
+  </label>
+  <p id="consigne" class="consigne"></p>
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <div class="carte-boite">
+    <canvas id="carte" aria-label="Carte du monde, zoomable"></canvas>
+    <div class="zoom-boutons">
+      <button id="btn-plus" aria-label="Zoom avant">+</button>
+      <button id="btn-moins" aria-label="Zoom arrière">−</button>
+    </div>
+  </div>
+
+  <div class="chiffres">
+    <div><span>Niveau de zoom</span><strong id="ch-niveau">0</strong></div>
+    <div><span>Tuiles chargées</span><strong id="ch-tuiles">0</strong></div>
+    <div class="large"><span id="ch-tout-txt">Pour tout charger à ce niveau</span><strong id="ch-tout">1 tuile</strong></div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-indice">Un indice de plus</button>
+    <button id="btn-nouveau">Nouveau monde</button>
+    <label class="reglage"><input type="checkbox" id="case-tuiles"> Voir les tuiles</label>
+  </div>
+</main>
+<script src="jeu.js" defer></script>
+</body>
+</html>
